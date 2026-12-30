@@ -1,4 +1,4 @@
-const V = "lg3-enc-v12";
+const V = "lg3-enc-v13";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./config.js", "./fbshell.js", "./firebase-app-compat.js", "./firebase-auth-compat.js", "./firebase-firestore-compat.js", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 // 설치할 때는 브라우저 캐시를 건너뛰고 새 파일을 받는다
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())); });

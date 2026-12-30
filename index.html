@@ -228,6 +228,8 @@ nav.bottom{border-radius:16px}nav.bottom button{border-radius:12px}
 @media(min-width:900px){#sheet{border-radius:20px}}
 .ch b{font-weight:800}
 .kpi .l{letter-spacing:.01em}
+.txbig{padding:6px 0 10px}.txbig b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1}.txbig small{font-size:16px;margin-left:2px}.txeq{background:var(--panel);padding:10px 12px;margin-bottom:6px}.txeq>div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:14px}.txeq .eq{border-top:1px solid var(--line);margin-top:4px;padding-top:8px;font-weight:700}.txr{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.txe{font-size:13px;font-weight:700;white-space:nowrap;text-align:right}.txd{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.txd summary{cursor:pointer;font-weight:700;font-size:14px;padding:6px 0;list-style:none}.txd summary::before{content:'▸ ';color:var(--mute)}.txd[open] summary::before{content:'▾ '}
+.txr .grow{flex:1 1 auto}
 </style>
 <style id="th-retro" media="not all">
 aside{display:none}
@@ -374,6 +376,8 @@ svg.yc text{font:400 10.5px "Chakra Petch",sans-serif;fill:var(--mute)}
 .pbh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .pbt{height:6px;border:1px solid var(--ink);margin-top:6px;position:relative;overflow:hidden}.pbt i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
 .cbtop{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:2px 0 4px}.cbbig{font-size:34px;margin-right:8px}.cbr{margin-top:14px;cursor:pointer}.cbh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.cbg{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}.cbg i{display:block;aspect-ratio:1}.cbg i.em{background:transparent;box-shadow:inset 0 0 0 1px var(--dim)}.cbg i.ov{background:repeating-linear-gradient(135deg,var(--ink) 0 1.5px,transparent 1.5px 4px)}
+.txbig{padding:6px 0 10px}.txbig b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1}.txbig small{font-size:16px;margin-left:2px}.txeq{background:var(--panel);padding:10px 12px;margin-bottom:6px}.txeq>div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:14px}.txeq .eq{border-top:1px solid var(--line);margin-top:4px;padding-top:8px;font-weight:700}.txr{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.txe{font-size:13px;font-weight:700;white-space:nowrap;text-align:right}.txd{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.txd summary{cursor:pointer;font-weight:700;font-size:14px;padding:6px 0;list-style:none}.txd summary::before{content:'▸ ';color:var(--mute)}.txd[open] summary::before{content:'▾ '}
+.txr .grow{flex:1 1 auto}
 </style>
 </head>
 <body>
@@ -467,7 +471,7 @@ const acctOf = (S, id) => S.accts.find(a => a.id === id);
 const payOf = (S, id) => S.pays.find(p => p.id === id);
 const catOf = (S, kind, id) => S.cats[kind].find(c => c.id === id);
 const outAcct = (S, x) => x.acct || ((payOf(S, x.pay) || {}).acct) || '';
-function migrate(S) { (S.pays || []).forEach(p => { if (p.nob === undefined) p.nob = false; }); if (!S.palV) { S.cats.out.forEach((c, i) => { if (c.hex) { c.hexOld = c.hex; delete c.hex; } c.ci = i; }); S.palV = 2; } S.cats.out.forEach((c, i) => { if (typeof c.ci !== 'number') { const p = PALETTE.indexOf(c.color), o = OLDPAL.indexOf(c.color); c.ci = p >= 0 ? p : o >= 0 ? o : i % PALETTE.length; } }); if (!S.theme) S.theme = 'modern'; if (!S.recur) S.recur = []; if (!S.budget) S.budget = { base: {}, m: {} }; if (!S.budget.m) S.budget.m = {}; for (const a of S.accts) if (a.start === undefined) a.start = 0; for (const k of ['out', 'in']) for (const c of S.cats[k]) if (!c.subs) c.subs = [];
+function migrate(S) { (S.pays || []).forEach(p => { if (p.nob === undefined) p.nob = false; }); S.accts.forEach(a => { if (a.type === 'card' && !a.ctype) a.ctype = (a.insts || []).length ? 'inst' : 'once'; }); if (!S.palV) { S.cats.out.forEach((c, i) => { if (c.hex) { c.hexOld = c.hex; delete c.hex; } c.ci = i; }); S.palV = 2; } S.cats.out.forEach((c, i) => { if (typeof c.ci !== 'number') { const p = PALETTE.indexOf(c.color), o = OLDPAL.indexOf(c.color); c.ci = p >= 0 ? p : o >= 0 ? o : i % PALETTE.length; } }); if (!S.theme) S.theme = 'modern'; if (!S.recur) S.recur = []; if (!S.budget) S.budget = { base: {}, m: {} }; if (!S.budget.m) S.budget.m = {}; for (const a of S.accts) if (a.start === undefined) a.start = 0; for (const k of ['out', 'in']) for (const c of S.cats[k]) if (!c.subs) c.subs = [];
   if (S.tax && !S.tax.people) { S.tax.people = { h: { sal: 9000 * W, nt: 40 * W, fam: 1, leaveFrom: '', leaveTo: '', paidLeave: 0 }, w: { sal: 4494 * W, nt: 20 * W, fam: 1, leaveFrom: '2027-05', leaveTo: '2028-08', paidLeave: 0 } }; for (const y in S.tax.years) for (const p in S.tax.years[y]) { S.tax.years[y][p].gross = ''; } }
   if (S.tax && S.tax.std == null) S.tax.std = true;
   for (const a of S.accts) if (a.type === 'card' && !a.insts) a.insts = [];
@@ -492,7 +496,7 @@ function spendIndex(S) {
 const budgetOf = (S, cat, m) => { const o = S.budget.m[m]; return o && typeof o[cat] === 'number' ? o[cat] : 0; };
 const isOverride = (S, cat, m) => { const o = S.budget.m[m]; return !!(o && typeof o[cat] === 'number'); };
 /* 초기 설정에 넣은 진행 중 할부: 시작 월부터 남은 횟수만큼 매달 청구 */
-function openInsts(S) { const out = []; for (const a of S.accts) if (a.type === 'card') for (const q of (a.insts || [])) { const n = Math.max(0, Math.floor(N(q.left))), rest = N(q.rest) || N(q.amt) * n; if (!n || !rest) continue; const base = Math.floor(rest / n / 10) * 10, months = [], amts = {}; for (let k = 0; k < n; k++) { const m = addM(S.start, k); months.push(m); amts[m] = k === n - 1 ? rest - base * (n - 1) : base; } out.push(Object.assign({}, q, { card: a.id, months, amts, rest, monthly: base })); } return out; }
+function openInsts(S) { const out = []; for (const a of S.accts) if (a.type === 'card' && a.ctype !== 'once') for (const q of (a.insts || [])) { const n = Math.max(0, Math.floor(N(q.left))), rest = N(q.rest) || N(q.amt) * n; if (!n || !rest) continue; const base = Math.floor(rest / n / 10) * 10, months = [], amts = {}; for (let k = 0; k < n; k++) { const m = addM(S.start, k); months.push(m); amts[m] = k === n - 1 ? rest - base * (n - 1) : base; } out.push(Object.assign({}, q, { card: a.id, months, amts, rest, monthly: base })); } return out; }
 const instBill = (S, cardId, m) => openInsts(S).filter(q => q.card === cardId && q.months.includes(m)).reduce((t, q) => t + q.amts[m], 0);
 function statement(S, cardId, bill) { let s = instBill(S, cardId, bill); each(S, 'out', (x, m) => { if (outAcct(S, x) === cardId) for (const p of portions(x, m)) if (p.bill === bill) s += p.amt; }); return s; }
 const billAmt = (S, c, m) => statement(S, c.id, m) + (m === S.start ? N(c.start) : 0);
@@ -1093,7 +1097,7 @@ function newOut() { const c = S.cats.out[0]; editRec = { kind: 'out', _new: true
 function newInc(split) { const d = addM(selM, -1) + '-25'; editRec = { kind: 'inc', _new: true, split: !!split, lines: split ? [{ kind: 'mv', to: '', amt: null, memo: '' }] : [], book: selM, d: d < '2026-12-01' ? selM + '-01' : d, amt: 0, cat: 'sal', sub: '', acct: S.accts.find(a => a.type === 'bank').id, who: 'h', memo: '' }; openSheet(incForm()); focusAmt(); }
 const focusAmt = () => setTimeout(() => { try { ($('gtot') || $('iamt')).focus(); } catch (e) {} }, 60);
 const MEDK = [['gen', '배우자·부모 등 (한도 700만)'], ['self', '본인·6세 이하 아이 (한도 없음)'], ['pre', '미숙아·선천성이상아 (20%)']];
-const kindSeg = k => `<div class="seg"><button data-a="fkind" data-v="out" aria-pressed="${k === 'out'}">지출 · 이동</button><button data-a="fkind" data-v="inc" aria-pressed="${k === 'inc'}">수입</button><button data-a="fkind" data-v="sal" aria-pressed="${k === 'sal'}">월급 분할</button></div>`;
+const kindSeg = k => `<div class="seg"><button data-a="fkind" data-v="out" aria-pressed="${k === 'out'}">지출 · 이동</button><button data-a="fkind" data-v="inc" aria-pressed="${k === 'inc'}">수입</button><button data-a="fkind" data-v="ms" aria-pressed="${k === 'ms'}">월별 분할</button></div>`;
 function srcInfo(src) { if ((src || '').startsWith('a:')) { const id = src.slice(2); return { pay: '', acct: id, srcAcct: id, kind: 'xfer', owner: (acctOf(S, id) || {}).owner }; } const p = payOf(S, (src || '').slice(2)) || {}; return { pay: p.id, acct: '', srcAcct: p.acct, kind: p.kind, owner: p.owner }; }
 const subChips = (kind, cid, sel, a) => { const c = catOf(S, kind, cid); if (!c || !c.subs.length) return ''; return `<div class="chipw" style="margin-top:6px">${c.subs.map(s => `<button class="pill" data-a="${a}" data-v="${s.id}" aria-pressed="${s.id === sel}">${esc(s.name)}</button>`).join('')}</div>`; };
 function outForm() {
@@ -1152,7 +1156,7 @@ const reOut = () => { readOut(); openSheet(outForm()); preview(); };
 function findGroup(m, key) { return groups(m, null).find(g => g.key === key); }
 function openSplit(m, key) { const g = findGroup(m, key); if (!g || !g.inc.length) return; const r = g.inc[0]; editRec = Object.assign({ kind: 'inc', _new: false, _m: g.m, book: g.m, split: true }, clone(r), { lines: [...g.mv.map(t => ({ kind: 'mv', to: t.to, amt: N(t.amt), memo: t.memo && !/^→/.test(t.memo) ? t.memo : '' })), ...g.out.map(t => ({ kind: 'out', cat: t.cat, sub: t.sub || '', amt: N(t.amt), memo: t.memo || '' }))] }); openSheet(incForm()); }
 function openGroup(m, key) {
-  const g = findGroup(m, key); if (!g) return; if (g.inc.length) { openSplit(m, key); return; } const o = g.out[0], t = g.mv[0], f = o || t;
+  const g = findGroup(m, key); if (!g) return; if (g.inc.length) { openSplit(m, key); return; } if ([...g.mv, ...g.out].some(e => e.ms)) { openMs(m, key); return; } const o = g.out[0], t = g.mv[0], f = o || t;
   const src = o ? (o.pay ? 'p:' + o.pay : 'a:' + o.acct) : 'a:' + t.from;
   if (f.adj) { editRec = { kind: 'adjg', g }; openSheet(`${CH('Balance', '잔액 맞추기 기록')}<div class="note">실제 잔액과 맞추려고 넣은 보정 기록입니다. 잘못 넣었으면 지우고 다시 맞추세요.</div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn gh" data-a="gdel">삭제</button><button class="btn gh" data-a="close" style="margin-left:auto">닫기</button></div>`); return; }
   const refund = g.out.length === 1 && !g.mv.length && N(o.amt) < 0;
@@ -1190,10 +1194,10 @@ function incForm() {
   const x = editRec, c = catOf(S, 'in', x.cat);
   const toO = S.accts.filter(a => a.type !== 'card' && a.id !== x.acct && (!a.off || (x.lines || []).some(l => l.to === a.id))).map(a => [a.id, a.name + (LOANT.includes(a.type) ? ' (원금 상환)' : '')]);
   const used = (x.lines || []).reduce((t, l) => t + N(l.amt), 0), left = N(x.amt) - used;
-  const splitH = x.split ? `<div class="c soft" style="margin-top:12px;padding:10px 12px"><div class="sm" style="font-weight:600">이어서 나누기 <span class="mute" style="font-weight:400">· 통장으로 보내는 돈은 이동, 용돈처럼 바로 쓴 것으로 보는 돈은 지출</span></div>${x.lines.map((l, i) => `<div class="l3" style="margin-top:6px;grid-template-columns:86px minmax(0,1.4fr) minmax(0,1fr) auto"><select class="f" data-sl="${i}|kind" aria-label="종류">${opt([['mv', '이동'], ['out', '지출']], l.kind || 'mv')}</select>${l.kind === 'out' ? `<select class="f" data-sl="${i}|cat" aria-label="카테고리">${opt(S.cats.out.map(c => [c.id, c.name]), l.cat, '카테고리')}</select>` : `<select class="f" data-sl="${i}|to" aria-label="받는 곳">${opt(toO, l.to, '받는 곳')}</select>`}<input class="f amt num" inputmode="numeric" data-sl="${i}|amt" value="${l.amt == null ? '' : won(l.amt)}" placeholder="금액" aria-label="금액"><button class="x" data-a="sldel" data-v="${i}">빼기</button></div>${l.kind === 'out' && catOf(S, 'out', l.cat) && catOf(S, 'out', l.cat).subs.length ? `<select class="f" data-sl="${i}|sub" aria-label="소분류" style="margin-top:4px">${opt(catOf(S, 'out', l.cat).subs.map(q => [q.id, q.name]), l.sub, '소분류')}</select>` : ''}<input class="f" data-sl="${i}|memo" value="${esc(l.memo || '')}" placeholder="${l.kind === 'out' ? '메모 (예: 혀누 용돈)' : '메모 (예: 월세용, 카드값)'}" aria-label="메모" style="margin-top:4px">`).join('')}<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px"><button class="btn sm gh" data-a="sladd">+ 줄 추가</button><button class="btn sm gh" data-a="slprev">지난달 분할 불러오기</button><span id="slleft" class="sm num ${left < 0 ? 'red' : 'mute'}" style="margin-left:auto">${left < 0 ? '들어온 돈보다 ' + won(-left) + '원 많습니다' : '통장에 남는 돈 ' + won(left) + '원'}</span></div><div class="note" style="margin:6px 0 0">카드 결제계좌로 보낸 돈은 그달 카드 예산이 됩니다(기록 › 카드별). 월세·관리비처럼 매달 같은 날 나가는 돈은 고정비(반복)로 한 번만 적어 두면 매달 자동으로 기록됩니다.</div></div>` : '';
+  const splitH = x.split ? `<div class="c soft" style="margin-top:12px;padding:10px 12px"><div class="sm" style="font-weight:600">이어서 나누기 <span class="mute" style="font-weight:400">· 통장으로 보내는 돈은 이동, 용돈처럼 바로 쓴 것으로 보는 돈은 지출</span></div>${slRows(x, toO)}<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px"><button class="btn sm gh" data-a="sladd">+ 줄 추가</button><span id="slleft" class="sm num ${left < 0 ? 'red' : 'mute'}" style="margin-left:auto">${left < 0 ? '들어온 돈보다 ' + won(-left) + '원 많습니다' : '통장에 남는 돈 ' + won(left) + '원'}</span></div></div>` : '';
   const cand = x.split && x._new ? [selM, addM(selM, -1), addM(selM, 1)].filter(mm => mm >= S.start && mm <= S.end).flatMap(mm => peekM(S, mm).inc.filter(i => !i.grp).map(i => ({ m: mm, i }))).sort((a, b) => (b.i.d || '').localeCompare(a.i.d || '')) : [];
   const pickH = cand.length ? `<div class="c soft" style="margin:12px 0 4px;padding:10px 12px"><div class="sm" style="font-weight:600">이미 적은 수입 나누기 <span class="mute" style="font-weight:400">· 고르면 수입은 그대로 두고 이어서 나누기만 합니다</span></div>${cand.map(({ m: mm, i }) => `<div class="rw" data-a="slpick" data-v="${mm}|${esc(i.id)}" style="cursor:pointer"><div class="grow"><div>${esc(i.memo || subName('in', i.cat, i.sub) || catName('in', i.cat))}${i.plan ? '<span class="tag plan">예정</span>' : ''}</div><div class="sm mute">${dShort(i.d)} · ${esc(acctName(i.acct))} · ${mShort(mm)} 장부</div></div><b class="num">${won(i.amt)}</b><span class="mute">›</span></div>`).join('')}<div class="sm mute" style="margin-top:6px">없으면 아래에 새 수입을 적고 나누세요.</div></div>` : '';
-  return `${x._new ? kindSeg(x.split ? 'sal' : 'inc') : CH('Income', x.split ? '월급 분할 고치기' : '수입 고치기')}${pickH}
+  return `${x._new ? kindSeg('inc') : CH('Income', x.split ? '월급 분할 고치기' : '수입 고치기')}
   <label class="lbl" for="iamt">금액 (원)</label><input id="iamt" class="amtbig num" inputmode="numeric" value="${x.amt ? won(x.amt) : ''}" placeholder="0">
   <span class="lbl">대분류</span><div class="chipw">${S.cats.in.map(k => `<button class="pill" data-a="icat" data-v="${k.id}" aria-pressed="${k.id === x.cat}">${esc(k.name)}</button>`).join('')}</div>${subChips('in', x.cat, x.sub, 'isub')}
   <div class="l2"><div><label class="lbl" for="iacct">들어온 통장</label><select id="iacct" class="f">${opt(S.accts.filter(a => ['bank', 'save', 'other'].includes(a.type) && (!a.off || a.id === x.acct)).map(a => [a.id, a.name]), x.acct)}</select></div><div><label class="lbl" for="iwho">누구</label><select id="iwho" class="f">${opt([['h', '혀누'], ['w', '혜린']], x.who)}</select></div>
@@ -1201,11 +1205,48 @@ function incForm() {
   <div class="note">급여·상여는 20일 이후에 들어오면 다음 달 장부로 들어갑니다 (12/25 월급 → 1월 장부).</div>
   <label class="lbl" for="imemo">메모</label><input id="imemo" class="f" value="${esc(x.memo || '')}" placeholder="예: 12월 월급">
   ${splitH}
-  ${!x._new && !x.split ? '<button class="btn sm gh" data-a="slon" style="margin-top:10px">+ 이어서 나누기 (월급 분할)</button>' : ''}
   ${x.split ? '' : x.rid ? '<div class="note">매달 반복하는 수입입니다. 여기서 고치면 이 달만 바뀝니다. 다음 달부터 바꾸려면 설정 › 고정비에서 고치세요.</div>' : `<div class="rw" style="border:0;padding:8px 0 0"><button class="ck" role="checkbox" id="irep" aria-checked="${!!x.rep}" data-a="tgl" data-v="irep">✓</button><label for="irep" class="grow">매달 반복 <span class="sm mute">매달 ${+String(x.d).slice(8)}일 · 다음 달 것은 '예정'으로 미리 기록</span></label></div>`}
   <div style="display:flex;gap:8px;margin-top:14px">${x._new ? '' : '<button class="btn gh" data-a="idel">삭제</button>'}<button class="btn gh" data-a="close" style="margin-left:auto">취소</button><button class="btn" data-a="isave">저장</button></div>`;
 }
-function slLeft() { const el = $('slleft'); if (!el || !editRec || !editRec.split) return; readInc(); const x = editRec, left = N(x.amt) - x.lines.reduce((t, l) => t + N(l.amt), 0); el.textContent = left < 0 ? '들어온 돈보다 ' + won(-left) + '원 많습니다' : '통장에 남는 돈 ' + won(left) + '원'; el.className = 'sm num ' + (left < 0 ? 'red' : 'mute'); }
+/* 월별 분할: 한 통장에서 여러 곳으로 보낸다. 수입은 따로 적는다 */
+const msFromO = x => S.accts.filter(a => ['bank', 'save', 'other'].includes(a.type) && (!a.off || a.id === x.from)).map(a => [a.id, a.name]);
+function msBase(x) { const b = N(balances(S)[x.from]); return x._new ? b : b + (x._old || []).filter(o => o.from === x.from).reduce((t, o) => t + o.amt, 0); }
+function newMs() { const f = S.accts.find(a => a.type === 'bank' && !a.off); editRec = { kind: 'ms', _new: true, book: selM, d: defDate(selM), from: f ? f.id : '', memo: '', lines: [{ kind: 'mv', to: '', amt: null, memo: '' }] }; openSheet(msForm()); }
+function msForm() {
+  const x = editRec, toO = S.accts.filter(a => a.type !== 'card' && a.id !== x.from && (!a.off || x.lines.some(l => l.to === a.id))).map(a => [a.id, a.name + (LOANT.includes(a.type) ? ' (원금 상환)' : '')]), b0 = msBase(x), used = x.lines.reduce((t, l) => t + N(l.amt), 0), left = b0 - used;
+  return `${x._new ? kindSeg('ms') : CH('Split', '월별 분할 고치기')}
+  <div class="l2" style="margin-top:12px"><div><label class="lbl" for="mfrom">나갈 통장</label><select id="mfrom" class="f">${opt(msFromO(x), x.from)}</select><div class="sm mute num">지금 잔액 ${won(b0)}원</div></div><div><label class="lbl" for="mmemo">이름</label><input id="mmemo" class="f" value="${esc(x.memo || '')}" placeholder="예: ${mShort(x.book)} 분할"></div>
+  <div><label class="lbl" for="md">보낸 날짜</label><input id="md" type="date" class="f" value="${esc(x.d)}"></div><div><label class="lbl" for="mbook">장부 월</label><input id="mbook" type="month" class="f" value="${esc(x.book)}" min="${S.start}" max="${S.end}"></div></div>
+  <span class="lbl">보낼 곳 · 통장으로 보내면 이동, 용돈처럼 바로 쓴 돈은 지출</span>${slRows(x, toO)}
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px"><button class="btn sm gh" data-a="sladd">+ 줄 추가</button><button class="btn sm gh" data-a="slprev">지난달 분할 불러오기</button><span id="slleft" class="sm num ${left < 0 ? 'red' : 'mute'}" style="margin-left:auto">${msLeftTxt(used, left)}</span></div>
+  <div class="note">저장하면 나갈 통장과 받는 통장 잔액이 한 번에 바뀝니다. 카드 결제계좌에 남은 돈에서 그달 카드값(지난달 사용분·할부)을 뺀 나머지가 카드 예산이 됩니다(기록 › 카드별). 월세·관리비처럼 날짜가 정해진 돈은 고정비(반복)로 적어 두세요.</div>
+  <div style="display:flex;gap:8px;margin-top:14px">${x._new ? '' : '<button class="btn gh" data-a="gdel">삭제</button>'}<button class="btn gh" data-a="close" style="margin-left:auto">취소</button><button class="btn" data-a="mssave">저장</button></div>`;
+}
+const msLeftTxt = (used, left) => `보내는 돈 ${won(used)}원 · ` + (left < 0 ? '잔액보다 ' + won(-left) + '원 많습니다' : '나간 뒤 잔액 ' + won(left) + '원');
+function readMs() { const x = editRec; if (!x || x.kind !== 'ms') return; x.from = $('mfrom').value; x.memo = $('mmemo').value.trim(); x.d = $('md').value || x.d; x.book = $('mbook').value || x.book; document.querySelectorAll('[data-sl]').forEach(el => { const [i, k] = el.dataset.sl.split('|'), l = x.lines[+i]; if (!l) return; if (k === 'amt') l.amt = el.value.trim() === '' ? null : parseAmt(el.value); else l[k] = el.value; }); }
+function saveMs() {
+  readMs(); const x = editRec; if (viewGuard(saveMs)) return;
+  if (!x.from) { toast('나갈 통장을 골라 주세요'); return; }
+  if (x.book < S.start || x.book > S.end) { toast('장부 월은 2027.01~2029.12 사이여야 합니다'); return; }
+  if (isClosed(x.book) || (x._m && isClosed(x._m))) { closedMsg(); return; }
+  const ls = x.lines.filter(l => (l.kind === 'out' ? l.cat : l.to) || N(l.amt));
+  if (!ls.length) { toast('보낼 곳을 적어 주세요'); return; }
+  if (ls.some(l => l.kind !== 'out' && !l.to)) { toast('받는 곳을 골라 주세요'); return; }
+  if (ls.some(l => l.kind === 'out' && !l.cat)) { toast('지출 줄의 카테고리를 골라 주세요'); return; }
+  if (ls.some(l => !N(l.amt))) { toast('금액을 적어 주세요'); return; }
+  const grp = x.grp || uid(); if (!x._new && x.g) removeGroup(x.g);
+  const mo = M(S, x.book), plan = x.d > todayStr, title = x.memo || mShort(x.book) + ' 분할';
+  for (const l of ls) { const base = { id: uid(), grp, ms: 1, d: x.d, amt: N(l.amt), title }; if (plan) base.plan = true;
+    if (l.kind === 'out') mo.out.push(Object.assign(base, { acct: x.from, cat: l.cat, sub: l.sub || '', memo: l.memo || subName('out', l.cat, l.sub) || catName('out', l.cat) }));
+    else mo.mv.push(Object.assign(base, { from: x.from, to: l.to, memo: l.memo || ('→ ' + acctName(l.to)) })); }
+  touch(x.book); selM = x.book; closeSheet(); render(); toast('저장했습니다 · 통장 잔액을 바꿨습니다');
+}
+function openMs(m, key) { const g = findGroup(m, key); if (!g) return; const f = g.mv[0] || g.out[0];
+  editRec = { kind: 'ms', _new: false, _m: g.m, g, grp: f.grp, book: g.m, d: f.d, from: f.from || f.acct, memo: f.title || '', _old: [...g.mv.map(t => ({ from: t.from, amt: N(t.amt) })), ...g.out.map(t => ({ from: t.acct, amt: N(t.amt) }))],
+    lines: [...g.mv.map(t => ({ kind: 'mv', to: t.to, amt: N(t.amt), memo: t.memo && !/^→/.test(t.memo) ? t.memo : '' })), ...g.out.map(t => ({ kind: 'out', cat: t.cat, sub: t.sub || '', amt: N(t.amt), memo: t.memo || '' }))] };
+  openSheet(msForm()); }
+function slRows(x, toO) { return x.lines.map((l, i) => `<div class="l3" style="margin-top:6px;grid-template-columns:86px minmax(0,1.4fr) minmax(0,1fr) auto"><select class="f" data-sl="${i}|kind" aria-label="종류">${opt([['mv', '이동'], ['out', '지출']], l.kind || 'mv')}</select>${l.kind === 'out' ? `<select class="f" data-sl="${i}|cat" aria-label="카테고리">${opt(S.cats.out.map(c => [c.id, c.name]), l.cat, '카테고리')}</select>` : `<select class="f" data-sl="${i}|to" aria-label="받는 곳">${opt(toO, l.to, '받는 곳')}</select>`}<input class="f amt num" inputmode="numeric" data-sl="${i}|amt" value="${l.amt == null ? '' : won(l.amt)}" placeholder="금액" aria-label="금액"><button class="x" data-a="sldel" data-v="${i}">빼기</button></div>${l.kind === 'out' && catOf(S, 'out', l.cat) && catOf(S, 'out', l.cat).subs.length ? `<select class="f" data-sl="${i}|sub" aria-label="소분류" style="margin-top:4px">${opt(catOf(S, 'out', l.cat).subs.map(q => [q.id, q.name]), l.sub, '소분류')}</select>` : ''}<input class="f" data-sl="${i}|memo" value="${esc(l.memo || '')}" placeholder="${l.kind === 'out' ? '메모 (예: 혀누 용돈)' : '메모 (예: 월세용, 카드값)'}" aria-label="메모" style="margin-top:4px">`).join(''); }
+function slLeft() { const el = $('slleft'); if (el && editRec && editRec.kind === 'ms') { readMs(); const x = editRec, used = x.lines.reduce((t, l) => t + N(l.amt), 0), left = msBase(x) - used; el.textContent = msLeftTxt(used, left); el.className = 'sm num ' + (left < 0 ? 'red' : 'mute'); return; } if (!el || !editRec || !editRec.split) return; readInc(); const x = editRec, left = N(x.amt) - x.lines.reduce((t, l) => t + N(l.amt), 0); el.textContent = left < 0 ? '들어온 돈보다 ' + won(-left) + '원 많습니다' : '통장에 남는 돈 ' + won(left) + '원'; el.className = 'sm num ' + (left < 0 ? 'red' : 'mute'); }
 function readInc() { const x = editRec; if (!x || x.kind !== 'inc') return; if ($('irep')) x.rep = $('irep').getAttribute('aria-checked') === 'true'; x.amt = parseAmt($('iamt').value); x.acct = $('iacct').value; x.who = $('iwho').value; x.d = $('id').value || x.d; x.book = $('ibook').value || x.book; x.memo = $('imemo').value.trim(); if (x.split) document.querySelectorAll('[data-sl]').forEach(el => { const [i, k] = el.dataset.sl.split('|'), l = x.lines[+i]; if (!l) return; if (k === 'amt') l.amt = el.value.trim() === '' ? null : parseAmt(el.value); else l[k] = el.value; }); }
 function saveInc() {
   readInc(); const x = editRec; if (!x.amt) { toast('금액을 적어 주세요'); return; }
@@ -1246,19 +1287,34 @@ function vTax() {
   const tip = t => `<span class="tip">${t}</span>`;
   let h = `<div class="seg">${['2027', '2028', '2029'].map(y => `<button data-a="taxy" data-v="${y}" aria-pressed="${y === Y}">${y}년</button>`).join('')}</div>`;
   const res = {}; for (const p of ['h', 'w']) { const a = taxActual(S, Y, p, todayStr); res[p] = { a, x: taxWith(S, Y, p, a.inp) }; }
-  h += `<div class="g" style="margin-bottom:12px">${['h', 'w'].map(p => { const x = res[p].x, rf = x.refund; return `<div class="c ${rf >= 0 ? 'dark' : ''} k6 kpi"><div class="l">${who2(p)} · ${Y}년분 ${rf >= 0 ? '예상 환급' : '예상 추가 납부'}${x.paidEst ? ' <span class="sm">(떼인 세금 추정)</span>' : ''}</div><div class="v num">${won(Math.abs(rf))}<small>원</small></div><div class="s num">떼인 세금 ${won(x.paid)} − 낼 세금 ${won(x.total)}</div></div>`; }).join('')}</div>`;
   h += `<div class="c" style="margin-bottom:12px">${CH('Setup', '공제 몰아주기 · 아이')}<div class="l4"><div><label class="lbl">아이 수 (${T.kidsYear}년생)</label><input class="f" inputmode="numeric" data-set="tax.kids" data-kind="num" value="${esc(T.kids)}"></div><div><label class="lbl">아이 기본공제</label><select class="f" data-set="tax.kidsWho" data-kind="text">${opt(WHO, T.kidsWho)}</select></div><div><label class="lbl">의료비 공제</label><select class="f" data-set="tax.medWho" data-kind="text">${opt(WHO, T.medWho)}</select></div><div><label class="lbl">월세 공제</label><select class="f" data-set="tax.rentWho" data-kind="text">${opt(WHO, T.rentWho)}</select></div></div><div class="note">의료비를 기록할 때 대상(배우자·부모 등 / 본인·6세 이하 아이 / 미숙아)을 고르면 한도와 공제율이 맞게 계산됩니다. 의료비는 낸 사람이 공제받으므로, 몰아주는 사람의 카드로 결제하세요.</div></div><div class="g">`;
   for (const p of ['h', 'w']) {
     const { a, x } = res[p], c = x.card, yr = T.years[Y][p], pp = P[p] || {}, wm = workMonths(S, Y, p), auto = autoGross(S, Y, p), q = p === 'h' ? 'w' : 'h';
     const r = (n, y2, pj) => `<tr><td>${n}</td><td class="num">${won(y2)}</td><td class="num"><b>${won(pj)}</b></td></tr>`;
-    h += `<div class="c k6">${CH(p === 'h' ? 'Hyunwoo' : 'Hyerin', who2(p) + ' · ' + Y + '년분', `<span class="sm mute">${a.elapsed > 0 ? '기록 ' + a.elapsed.toFixed(1) + '개월 · 고정비는 일정대로, 나머지는 ' + (a.elapsed < 1 ? '1개월 기준' : '지금 속도') + '로 12개월 환산' : '아직 이 해 기록이 없습니다'}</span>`)}
+    const rf = x.refund, mT = x.G * .03, isMed = T.medWho === p, isRent = T.rentWho === p, nP = x.person / 150 / W;
+    const cr = v => x.noRoom ? '효과 없음' : '세금 −' + won(v);
+    const row = (n, st, eff) => `<div class="txr"><div class="grow"><b>${n}</b><div class="sm mute">${st}</div></div><div class="num txe">${eff}</div></div>`;
+    h += `<div class="c k6">${CH(p === 'h' ? 'Hyunwoo' : 'Hyerin', who2(p) + ' · ' + Y + '년분', `<span class="sm mute">${a.elapsed > 0 ? '기록 ' + a.elapsed.toFixed(1) + '개월로 연말까지 예상' : '아직 이 해 기록이 없습니다'}</span>`)}
+    <div class="txbig"><span class="sm mute">${rf >= 0 ? '내년 2월에 돌려받을 돈 (예상)' : '내년 2월에 더 낼 돈 (예상)'}</span><b class="num">${won(Math.abs(rf))}<small>원</small></b></div>
+    <div class="txeq"><div><span>① 월급에서 매달 이미 떼인 세금${x.paidEst ? ' <span class="sm mute">추정</span>' : ''}</span><b class="num">${won(x.paid)}</b></div><div><span>② 1년 치로 계산한 진짜 세금</span><b class="num">${won(x.total)}</b></div><div class="eq"><span>① − ② ${rf >= 0 ? '= 더 떼인 만큼 돌려받아요' : '= 덜 떼인 만큼 더 내요'}</span><b class="num">${rf >= 0 ? '+' : '−'}${won(Math.abs(rf))}</b></div></div>
+    ${x.noRoom ? `<div class="warn">${who2(p)}은 ${Y}년에 낼 세금이 거의 없어서(②가 작아서) 공제를 더 넣어도 돌려받을 돈이 늘지 않습니다. 카드·의료비·월세 공제는 ${who2(q)} 쪽으로 몰아주세요.</div>` : ''}
+    <div class="sm" style="font-weight:700;margin:14px 0 2px">②를 줄여 주는 것</div>
+    ${row('카드·현금영수증', c.total >= c.thr ? `사용 예상 ${won(c.total)}원 · 총급여 25%(${won(c.thr)}원)를 넘은 ${won(c.total - c.thr)}원부터 공제` : `총급여 25%(${won(c.thr)}원)까지는 공제가 없어요 · 문턱까지 ${won(c.thr - c.total)}원 남음`, c.ded ? '소득공제 ' + won(c.ded) : '아직 없음')}
+    <div class="trk" style="margin:2px 0 8px"><i style="width:${Math.min(100, c.thr ? c.total / c.thr * 100 : 0).toFixed(1)}%"></i></div>
+    ${row('의료비', isMed ? `총급여 3%(${won(mT)}원) 넘게 쓴 부분부터 · 올해 기록 ${won(a.proj.med)}원` : `의료비는 ${who2(q)} 쪽으로 모아서 받아요 (위 설정)`, isMed && x.medCred ? cr(x.medCred) : isMed ? '아직 없음' : '해당 없음')}
+    ${row('월세', !isRent ? `월세는 ${who2(q)} 쪽으로 받아요 (위 설정)` : x.G > 8000 * W ? '총급여 8,000만 원이 넘으면 받을 수 없어요' : `연말까지 월세 ${won(a.proj.rent)}원 × ${x.G <= 5500 * W ? '17' : '15'}%`, isRent && x.rentCred ? cr(x.rentCred) : '해당 없음')}
+    ${row('청약', x.G > 7000 * W ? '총급여 7,000만 원이 넘으면 받을 수 없어요' : `연말까지 청약 ${won(a.proj.sub)}원 × 40% (무주택)`, x.sub ? '소득공제 ' + won(x.sub) : '해당 없음')}
+    ${row('가족', `본인${x.kids ? ' · 아이 ' + x.kids + '명' : ''}${x.spouse ? ' · 배우자(총급여 500만 원 이하)' : ''} · 1명당 150만 원`, '소득공제 ' + won(x.person))}
+    ${x.birth ? row('출산', '아이 낳은 해에 받아요', cr(x.birth)) : ''}
+    ${x.std ? row('표준세액공제', '의료비·월세 공제가 13만 원보다 적어서 대신 받아요', cr(x.std)) : ''}
+    ${x.wasted > 0 && !x.noRoom ? `<div class="warn">세액공제가 낼 세금보다 ${won(x.wasted)}원 많아 그만큼은 돌려받지 못합니다.</div>` : ''}
+    <details class="txd"><summary>내 정보 · 연봉, 비과세, 휴직</summary>
     <div class="l3"><div><label class="lbl">연봉 (세전)</label><input class="f amt num" inputmode="numeric" data-set="tax.people.${p}.sal" data-kind="amt" value="${won(pp.sal)}"></div><div><label class="lbl">월 비과세</label><input class="f amt num" inputmode="numeric" data-set="tax.people.${p}.nt" data-kind="amt" value="${won(pp.nt)}"></div><div><label class="lbl">회사에 신고한 가족 수</label><input class="f num" inputmode="numeric" data-set="tax.people.${p}.fam" data-kind="num" value="${esc(pp.fam || 1)}"></div></div>
     <div class="l3"><div><label class="lbl">휴직 시작 월</label><input class="f" type="month" data-set="tax.people.${p}.leaveFrom" data-kind="text" value="${esc(pp.leaveFrom || '')}"></div><div><label class="lbl">복직 전 마지막 월</label><input class="f" type="month" data-set="tax.people.${p}.leaveTo" data-kind="text" value="${esc(pp.leaveTo || '')}"></div><div><label class="lbl">회사가 주는 휴가 급여 (개월)</label><input class="f num" inputmode="numeric" data-set="tax.people.${p}.paidLeave" data-kind="num" value="${esc(pp.paidLeave || 0)}" placeholder="개월"></div></div>
     <div class="l2"><div><label class="lbl">총급여</label><input class="f amt num" inputmode="numeric" data-tax="${Y}.${p}.gross" value="${yr.gross === '' || yr.gross == null ? '' : won(yr.gross)}" placeholder="자동 ${won(auto)}"><div class="sm mute">${yr.gross === '' || yr.gross == null ? '자동 · ' + Y + '년 ' + (wm.work + wm.paid) + '개월분' : '직접 넣은 값 · 비우면 자동'}</div></div><div><label class="lbl">기납부 세액</label><input class="f amt num" inputmode="numeric" data-tax="${Y}.${p}.paid" value="${yr.paid === '' || yr.paid == null ? '' : won(yr.paid)}" placeholder="추정 ${won(estPaid(S, Y, p))}"><div class="sm mute">${x.paidEst ? '연봉으로 추정 · 명세서 합계를 넣으면 그 값' : '명세서 값'}</div></div></div>
     <div class="sm mute" style="margin-top:6px">비과세는 식대·차량유지비처럼 세금을 안 떼는 돈, 가족 수는 본인 포함해 회사에 신고한 인원(매달 떼는 세금에 쓰임), 휴가 급여는 출산휴가 중 회사가 월급을 주는 개월 수입니다(고용보험 급여는 빼고). 총급여 = (연봉 ÷ 12 − 비과세) × 일한 달, 기납부 세액 = 1년 동안 떼인 소득세와 지방소득세.</div>
-    ${x.noRoom ? `<div class="warn">${who2(p)}은 ${Y}년에 낼 세금이 거의 없어서 공제를 더 넣어도 돌려받을 세금이 없습니다. 카드·의료비·월세 공제는 ${who2(q)} 쪽으로 몰아주세요.</div>` : ''}
-    ${x.spouse ? `<div class="note">${who2(q)}의 총급여가 500만 원 이하라 ${who2(q)}을 배우자 기본공제(150만 원)로 넣었습니다.</div>` : (grossOf(S, Y, q) <= 500 * W ? '' : '')}
-    <div class="hb"><div class="t"><span class="n">카드·현금영수증 사용</span><span class="v num">${c.total >= c.thr ? '문턱 넘음 ' + won(c.total - c.thr) : '문턱까지 ' + won(c.thr - c.total)}</span></div><div class="trk"><i style="width:${Math.min(100, c.thr ? c.total / c.thr * 100 : 0).toFixed(1)}%"></i></div><div class="b"><span>${won(c.total)} / 문턱 ${won(c.thr)} (총급여 25%)</span></div></div>
+    </details>
+    <details class="txd"><summary>자세한 계산 보기</summary>
     <table><thead><tr><th>항목</th><th>지금까지</th><th>연말 예상</th></tr></thead><tbody>${r('신용카드', a.ytd.credit, a.proj.credit)}${r('체크카드', a.ytd.check, a.proj.check)}${r('현금영수증', a.ytd.cash, a.proj.cash)}${r('청약 납입', a.ytd.sub, a.proj.sub)}${r('월세', a.ytd.rent, a.proj.rent)}${r('의료비', a.ytd.med, a.proj.med)}</tbody></table>
     <table style="margin-top:6px"><tbody>
     <tr><td>총급여 ${tip('연봉 − 비과세')}</td><td class="num">${won(x.G)}</td></tr>
@@ -1273,13 +1329,13 @@ function vTax() {
     <tr><td>출산 세액공제 ${tip('아이 낳은 해, 첫째 30만·둘째 50만·셋째 70만')}</td><td class="num">${won(x.birth)}</td></tr>
     <tr><td><b>낼 세금</b> ${tip('1년 치 소득세 + 지방소득세. 이미 매달 떼고 있는 돈')}</td><td class="num"><b>${won(x.total)}</b></td></tr>
     </tbody></table>
-    ${x.wasted > 0 && !x.noRoom ? `<div class="warn">세액공제가 낼 세금보다 ${won(x.wasted)}원 많아 그만큼은 돌려받지 못합니다.</div>` : ''}</div>`;
+    </details></div>`;
   }
   return h + `</div><div class="note">간이 추정입니다. 총급여는 연봉과 월 비과세, 휴직 기간으로 계산하고(직접 넣으면 그 값), 떼인 세금은 비우면 연봉으로 추정합니다. 기록에서 고른 결제수단(신용·체크)과 현금영수증·의료비·월세 체크, 청약통장으로 옮긴 돈을 모아 지금까지 속도로 12개월치를 계산합니다(의료비는 기록한 금액 그대로). 2026년 귀속 규칙을 쓰고, 전통시장·대중교통 추가공제, 보험료·연금저축 세액공제는 넣지 않았습니다. 저는 세무사가 아니라서 신청 전에는 회사나 국세상담센터(126)에 확인해 주세요.</div>`;
 }
 
 /* ---------- SETTINGS ---------- */
-const APPV = 'v12 · 2026-12-30';
+const APPV = 'v13 · 2026-12-30';
 const WHO = [['h', '혀누'], ['w', '혜린']], WHOJ = [...WHO, ['j', '공용']];
 const ordB = (list, i) => `<span class="ord"><button class="x" data-a="ord" data-v="${list}|${i}|-1" aria-label="위로">↑</button><button class="x" data-a="ord" data-v="${list}|${i}|1" aria-label="아래로">↓</button></span>`;
 const offB = (path, on) => `<button class="btn sm gh" data-a="offtog" data-v="${path}" aria-pressed="${!!on}">${on ? '사용 안 함 · 켜기' : '사용 안 함'}</button>`;
@@ -1314,7 +1370,7 @@ function setAccts() {
     idx.forEach(i => { const a = S.accts[i];
       const warn = t === 'card' && !acctOf(S, a.payFrom) ? '<div class="sm red">결제계좌를 골라 주세요. 없으면 카드값이 자동으로 빠지지 않습니다.</div>' : '';
       h += `<div class="ed"${a.off ? ' style="opacity:.55"' : ''}><div class="l2"><input class="f" data-set="accts.${i}.name" data-kind="text" value="${esc(a.name)}" aria-label="이름"><input class="f amt num" inputmode="numeric" data-set="accts.${i}.start" data-kind="amt" value="${won(a.start)}" aria-label="시작 잔액"></div><div class="l3"><select class="f" data-set="accts.${i}.owner" data-kind="text" aria-label="명의">${opt(t === 'card' ? WHO : WHOJ, a.owner)}</select><select class="f" data-set="accts.${i}.type" data-kind="text" data-rr="1" aria-label="종류">${opt(TYPES, a.type)}</select><div style="display:flex;gap:4px;justify-content:flex-end">${ordB('accts', i)}<button class="x" data-a="adel" data-v="${i}">삭제</button></div></div>`
-        + (t === 'card' ? `<div class="l2"><label class="sm mute">결제일<input class="f" inputmode="numeric" data-set="accts.${i}.payDay" data-kind="num" value="${esc(a.payDay || '')}"></label><label class="sm mute">결제계좌<select class="f" data-set="accts.${i}.payFrom" data-kind="text">${opt(S.accts.filter(x => x.type === 'bank' && (!x.off || x.id === a.payFrom)).map(x => [x.id, x.name]), a.payFrom, '고르기')}</select></label></div>${warn}${instEd(a, i)}` : '')
+        + (t === 'card' ? `<div class="l3"><label class="sm mute">일시불 · 할부<select class="f" data-set="accts.${i}.ctype" data-kind="text" data-rr="1">${opt([['once', '일시불'], ['inst', '할부']], a.ctype || 'once')}</select></label><label class="sm mute">결제일<input class="f" inputmode="numeric" data-set="accts.${i}.payDay" data-kind="num" value="${esc(a.payDay || '')}"></label><label class="sm mute">결제계좌<select class="f" data-set="accts.${i}.payFrom" data-kind="text">${opt(S.accts.filter(x => x.type === 'bank' && (!x.off || x.id === a.payFrom)).map(x => [x.id, x.name]), a.payFrom, '고르기')}</select></label></div>${warn}${a.ctype === 'inst' ? instEd(a, i) : ''}` : '')
         + (t === 'loan' ? `<div class="l2"><label class="sm mute">금리 %<input class="f" inputmode="decimal" data-set="accts.${i}.rate" data-kind="num" value="${esc(a.rate || 0)}"></label><label class="sm mute">월 원리금<input class="f amt num" inputmode="numeric" data-set="accts.${i}.monthly" data-kind="amt" value="${won(a.monthly)}"></label></div>` : '')
         + (t === 'borrow' ? `<div class="sm mute">이자 없이 원금만 갚는 돈입니다. 갚을 때는 기록에서 이동 › 이 계좌로 넣으세요.</div>` : '')
         + (t === 'save' ? `<div class="rw" style="border:0;padding:4px 0"><button class="ck" role="checkbox" aria-checked="${!!a.sub}" data-a="asub" data-v="${i}" id="as${i}">✓</button><label for="as${i}" class="grow sm">주택청약 (청약 소득공제에 넣기)</label></div>` : '')
@@ -1403,7 +1459,7 @@ document.addEventListener('click', async e => {
   if (a === 'hm') { homeMode = v; render(); return; }
   if (a === 'close') { closeSheet(); return; }
   if (a === 'add') { newOut(); return; }
-  if (a === 'fkind') { if (v === 'inc') newInc(); else if (v === 'sal') newInc(true); else newOut(); return; }
+  if (a === 'fkind') { if (v === 'inc') newInc(); else if (v === 'ms') newMs(); else newOut(); return; }
   if (a === 'gedit') { openGroup(el.dataset.m, v); return; }
   if (a === 'ltype') { readOut(); const v2 = v === 'ref' ? 'out' : v; x.refund = v === 'ref'; if (x.refund) { x.rep = false; x.inst = 1; } x.lines[0].type = v2; if (v === 'move' && !x.src.startsWith('a:')) x.src = 'a:' + S.accts.find(q => q.type === 'bank').id; reOut(); return; }
   if (a === 'gcat') { readOut(); x.lines[0].cat = v; x.lines[0].sub = ''; reOut(); return; }
@@ -1424,8 +1480,10 @@ document.addEventListener('click', async e => {
   if (a === 'nobtog') { const p = S.pays[+v]; p.nob = !p.nob; reM(); return; }
   if (a === 'budtog') { budOpen = !budOpen; render(); return; }
   if (a === 'cbrec') { openSheet(cbSheet(v)); return; }
-  if (a === 'sladd') { readInc(); x.lines.push({ kind: 'mv', to: '', amt: null, memo: '' }); openSheet(incForm()); return; }
-  if (a === 'sldel') { readInc(); x.lines.splice(+v, 1); if (!x.lines.length) x.lines.push({ kind: 'mv', to: '', amt: null, memo: '' }); openSheet(incForm()); return; }
+  if (a === 'mssave') { saveMs(); return; }
+  if (a === 'sladd') { const ms = x.kind === 'ms'; ms ? readMs() : readInc(); x.lines.push({ kind: 'mv', to: '', amt: null, memo: '' }); openSheet(ms ? msForm() : incForm()); return; }
+  if (a === 'sldel') { const ms = x.kind === 'ms'; ms ? readMs() : readInc(); x.lines.splice(+v, 1); if (!x.lines.length) x.lines.push({ kind: 'mv', to: '', amt: null, memo: '' }); openSheet(ms ? msForm() : incForm()); return; }
+  if (a === 'slprev' && x.kind === 'ms') { readMs(); const pm = addM(x.book, -1), pg = groups(pm, null).find(g => !g.inc.length && [...g.mv, ...g.out].some(e => e.ms) && (g.mv[0] || g.out[0]).from === x.from) || groups(pm, null).find(g => !g.inc.length && [...g.mv, ...g.out].some(e => e.ms) && ((g.mv[0] || {}).from === x.from || (g.out[0] || {}).acct === x.from)); if (!pg) { toast(mShort(pm) + '에 이 통장의 월별 분할이 없습니다'); return; } x.lines = [...pg.mv.map(t => ({ kind: 'mv', to: t.to, amt: N(t.amt), memo: t.memo && !/^→/.test(t.memo) ? t.memo : '' })), ...pg.out.map(t => ({ kind: 'out', cat: t.cat, sub: t.sub || '', amt: N(t.amt), memo: t.memo || '' }))]; openSheet(msForm()); toast(mShort(pm) + ' 분할을 불러왔습니다'); return; }
   if (a === 'slprev') { readInc(); const pm = addM(x.book, -1), sp = g => g.inc.length && (g.mv.length || g.out.length), pg = groups(pm, null).find(g => sp(g) && g.inc[0].acct === x.acct) || groups(pm, null).find(sp); if (!pg) { toast(mShort(pm) + '에 월급 분할 기록이 없습니다'); return; } x.lines = [...pg.mv.map(t => ({ kind: 'mv', to: t.to, amt: N(t.amt), memo: t.memo && !/^→/.test(t.memo) ? t.memo : '' })), ...pg.out.map(t => ({ kind: 'out', cat: t.cat, sub: t.sub || '', amt: N(t.amt), memo: t.memo || '' }))]; openSheet(incForm()); toast(mShort(pm) + ' 분할을 불러왔습니다'); return; }
   if (a === 'slpick') { const [mm, id] = v.split('|'), r = peekM(S, mm).inc.find(i => i.id === id); if (!r) return; editRec = Object.assign({ kind: 'inc', _new: false, _m: mm, book: mm, split: true }, clone(r), { lines: [{ kind: 'mv', to: '', amt: null, memo: '' }] }); openSheet(incForm()); return; }
   if (a === 'slon') { readInc(); x.split = true; x.lines = [{ kind: 'mv', to: '', amt: null, memo: '' }]; openSheet(incForm()); return; }
@@ -1497,6 +1555,7 @@ document.addEventListener('change', e => {
   if (el.id === 'bkfile') { const f = el.files && el.files[0]; if (!f) return; f.text().then(t => { try { const j = JSON.parse(t), d = j.data || j; if (d.v !== 4 || !d.accts || !d.cats) throw 0; S = migrate(merge(defaultState(), d)); if (j.at) S.importedAt = j.at; dirtyAll(); flush(); render(); if (mode === 'local' && role() !== 'view') toast('백업을 불러왔습니다. 이 기기는 보기만 하나요?', { label: '보기 전용으로', fn: () => { setRole('view'); render(); } }); else toast('백업을 불러왔습니다'); } catch (er) { toast('이 가계부의 백업 파일이 아닙니다'); } }); return; }
   if (el.dataset.rset) { const [i, k, j] = el.dataset.rset.split('|'), q = S.recur[+i]; if (k === 'amt') q.lines[+j].amt = parseAmt(el.value); else if (k === 'day') q.day = Math.max(1, Math.min(31, parseInt(el.value) || 1)); else if (k === 'mon') q.mon = Math.max(1, Math.min(12, parseInt(el.value) || 1)); else if (k === 'iamt') q.amt = parseAmt(el.value); else q[k] = el.value; clearPlans(q.id); touch('main'); render(); return; }
   if (el.dataset.hex) { S.cats.out[+el.dataset.hex].hex = el.value; touch('main'); render(); return; }
+  if ((el.id === 'mfrom' || (el.dataset.sl && /\|(kind|cat)$/.test(el.dataset.sl))) && editRec && editRec.kind === 'ms') { readMs(); if (el.dataset.sl && el.dataset.sl.endsWith('|cat')) { const l = editRec.lines[+el.dataset.sl.split('|')[0]]; if (l) l.sub = ''; } openSheet(msForm()); return; }
   if ((el.id === 'iacct' || (el.dataset.sl && /\|(kind|cat)$/.test(el.dataset.sl))) && editRec && editRec.split) { readInc(); if (el.dataset.sl && el.dataset.sl.endsWith('|cat')) { const l = editRec.lines[+el.dataset.sl.split('|')[0]]; if (l) l.sub = ''; } openSheet(incForm()); return; }
   if (el.dataset.bud) { const o = S.budget.m[selM] || (S.budget.m[selM] = {}); o[el.dataset.bud] = parseAmt(el.value); touch('main'); render(); return; }
   if (el.dataset.tax) { const [y, p, k] = el.dataset.tax.split('.'), v = el.value.trim(); S.tax.years[y][p][k] = v === '' ? '' : parseAmt(v); touch('main'); render(); return; }
