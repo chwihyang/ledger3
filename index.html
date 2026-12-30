@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch@5.0.8/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch@5.0.8/600.css">
 <style id="th-modern">
-:root{color-scheme:light dark;--bg:light-dark(#eef0f3,#0f1012);--card:light-dark(#ffffff,#1a1b1e);--panel:light-dark(#f5f6f8,#232428);--ink:light-dark(#16171a,#eceef1);--mute:light-dark(#8a8f98,#9195a0);--dim:light-dark(#b9bdc4,#5d6068);--line:light-dark(#eceef1,#2a2b30);--hair:light-dark(#eceef1,#2a2b30);--track:light-dark(#eef0f3,#2a2b30);--dk:light-dark(#16171a,#f0f1f3);--dki:light-dark(#ffffff,#16171a);--acc:#111214;--red:#111214;--redi:#fff;--side:#16171a;--fn:Pretendard,sans-serif;--hat:repeating-linear-gradient(135deg,var(--ink) 0 1.5px,transparent 1.5px 5px)}
+:root{color-scheme:light dark;--bg:light-dark(#eef0f3,#0f1012);--card:light-dark(#ffffff,#1a1b1e);--panel:light-dark(#f5f6f8,#232428);--ink:light-dark(#2f3033,#eceef1);--mute:light-dark(#8e939b,#9195a0);--dim:light-dark(#b9bdc4,#5d6068);--line:light-dark(#eceef1,#2a2b30);--hair:light-dark(#eceef1,#2a2b30);--track:light-dark(#eef0f3,#2a2b30);--dk:light-dark(#2f3033,#f0f1f3);--dki:light-dark(#ffffff,#2f3033);--acc:#2f3033;--red:#c4524c;--redi:#fff;--side:#2f3033;--fn:Pretendard,sans-serif;--hat:repeating-linear-gradient(135deg,var(--ink) 0 1.5px,transparent 1.5px 5px)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;letter-spacing:-.01em}
 button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
@@ -38,7 +38,7 @@ aside{display:none}
  aside .sec{font-size:11px;color:#6d717a;padding:14px 12px 6px;font-weight:600}
  aside button{display:flex;align-items:center;gap:12px;border:0;background:none;border-radius:10px;padding:0 14px;height:46px;cursor:pointer;color:#a6aab3;text-align:left;font-size:14px;font-weight:500}
  aside button svg{width:19px;height:19px;flex:none}
- aside button[aria-current=page]{background:#fff;color:#16171a;font-weight:700}
+ aside button[aria-current=page]{background:#fff;color:#2f3033;font-weight:700}
  aside .foot{margin-top:auto;font-size:11px;color:#6d717a;padding:12px;border-top:1px solid #2a2b30}
  nav.bottom{display:none!important}
 }
@@ -56,7 +56,7 @@ main{max-width:1240px;margin:0 auto;padding:12px 18px 120px;width:100%}
 @media(min-width:900px){main{padding:14px 24px 40px}}
 nav.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;background:var(--side);border-radius:6px;padding:5px;display:flex;gap:2px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 nav.bottom button{border:0;background:none;color:#a6aab3;border-radius:6px;padding:0 14px;height:44px;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap}
-nav.bottom button[aria-current=page]{background:#fff;color:#16171a}
+nav.bottom button[aria-current=page]{background:#fff;color:#2f3033}
 @media(max-width:380px){nav.bottom button{padding:0 10px;font-size:12px}}
 .st{font-size:11px;color:var(--mute);text-align:center;padding:0 0 110px}
 @media(min-width:900px){.st{display:none}}
@@ -76,7 +76,7 @@ nav.bottom button[aria-current=page]{background:#fff;color:#16171a}
 .kpi .v small{font-size:14px;font-weight:700;letter-spacing:0;margin-left:2px}
 .kpi .s{font-size:12px;margin-top:6px;color:var(--mute)}
 @media(min-width:900px){.kpi .v{font-size:32px}}
-.mute{color:var(--mute)}.sm{font-size:12px}.red{color:var(--acc)}
+.mute{color:var(--mute)}.sm{font-size:12px}.red{color:var(--red)}
 .now{display:inline-block;background:var(--acc);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:2px 9px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:6px;background:var(--cc,var(--mute));margin-right:8px;flex:none}
 .trk{position:relative;height:8px;background:var(--track);border-radius:2px;overflow:hidden}
@@ -190,7 +190,7 @@ aside .logo i{border-radius:9px}
 .mh h1{letter-spacing:-.05em}
 aside{border-radius:10px}
 aside button{border-radius:6px}
-aside .logo i{background:#fff;color:#111214}
+aside .logo i{background:#fff;color:#2f3033}
 nav.bottom{border-radius:10px;padding:4px}nav.bottom button{border-radius:7px}
 .trk{height:6px}
 .fab{border-radius:10px;width:54px;height:54px}
@@ -205,6 +205,29 @@ nav.bottom{border-radius:10px;padding:4px}nav.bottom button{border-radius:7px}
 .pb{padding:10px 0;border-bottom:1px solid var(--line)}.pb:last-child{border-bottom:0}
 .pbh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .pbt{height:6px;background:var(--panel);margin-top:6px;position:relative;overflow:hidden}.pbt i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.cbtop{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:2px 0 4px}.cbbig{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-right:8px}.cbr{margin-top:14px;cursor:pointer}.cbh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.cbg{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}.cbg i{display:block;aspect-ratio:1}.cbg i.em{background:transparent;box-shadow:inset 0 0 0 1px #cfd2d6}.cbg i.ov{background:repeating-linear-gradient(135deg,#2f3033 0 1.5px,#fff 1.5px 4px)}
+
+/* v10 마감 다듬기 */
+.c,.c.soft{border-radius:16px}
+.c{border:1px solid light-dark(#e7e9ed,#26272b);box-shadow:0 1px 2px rgba(20,22,26,.03)}
+.c.dark{border-color:transparent}
+@media(min-width:900px){aside{border-radius:18px}aside button{border-radius:12px}}
+nav.bottom{border-radius:16px}nav.bottom button{border-radius:12px}
+.arr{border-radius:12px}.arr button{border-radius:9px}
+.btn,.f,select.f,.amtbig+.f{border-radius:10px}
+.seg{border-radius:12px}.seg button{border-radius:9px}
+.pill{border-radius:9px}
+.dot{border-radius:3px}
+.ck{border-radius:7px}
+.now,.tag{border-radius:6px}
+.cbg{gap:4px}.cbg i{border-radius:4px}
+.kg i{border-radius:3px}
+.trk,.trk i,.pbt,.pbt i{border-radius:99px}
+.pb{padding:14px 0}
+#sheet{border-radius:20px 20px 0 0}
+@media(min-width:900px){#sheet{border-radius:20px}}
+.ch b{font-weight:800}
+.kpi .l{letter-spacing:.01em}
 </style>
 <style id="th-retro" media="not all">
 aside{display:none}
@@ -350,6 +373,7 @@ svg.yc text{font:400 10.5px "Chakra Petch",sans-serif;fill:var(--mute)}
 .pb{padding:10px 0;border-bottom:1px solid var(--line)}.pb:last-child{border-bottom:0}
 .pbh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .pbt{height:6px;border:1px solid var(--ink);margin-top:6px;position:relative;overflow:hidden}.pbt i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.cbtop{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:2px 0 4px}.cbbig{font-size:34px;margin-right:8px}.cbr{margin-top:14px;cursor:pointer}.cbh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.cbg{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}.cbg i{display:block;aspect-ratio:1}.cbg i.em{background:transparent;box-shadow:inset 0 0 0 1px var(--dim)}.cbg i.ov{background:repeating-linear-gradient(135deg,var(--ink) 0 1.5px,transparent 1.5px 4px)}
 </style>
 </head>
 <body>
@@ -373,7 +397,7 @@ svg.yc text{font:400 10.5px "Chakra Petch",sans-serif;fill:var(--mute)}
 /*LOGIC_START*/
 const W = 1e4;
 const PALETTE = ['#7c875a', '#c49a45', '#6b8396', '#b9817a', '#5d857b', '#9c8360', '#8a6a5c', '#8c86a6', '#a9a58c', '#4a5042'];
-const MODPAL = ['#3a3c41', '#9a9da3', '#5e6168', '#c3c6cb', '#7b7e85', '#dfe1e4', '#4a4c52', '#adb0b5', '#6c6f76', '#d0d3d7'];
+const MODPAL = ['#b8b2a7', '#d4aca2', '#a7bfcf', '#c0b6d4', '#a9c4ac', '#d8cfa6', '#8f9ba8', '#c7a3b5', '#9fbfba', '#b6b993', '#aab4c4', '#a99aa9'];
 const OLDPAL = ['#f4b6b0', '#ffd39a', '#f7e58f', '#bfe3b4', '#a9d6ee', '#c8c0f1', '#f3bfdd', '#b8e3dc', '#e6d0b3', '#d6dbe1'];
 const pad = n => String(n).padStart(2, '0');
 const addM = (m, n) => { let [y, mo] = m.split('-').map(Number); mo += n; y += Math.floor((mo - 1) / 12); mo = ((mo - 1) % 12 + 12) % 12 + 1; return y + '-' + pad(mo); };
@@ -443,7 +467,7 @@ const acctOf = (S, id) => S.accts.find(a => a.id === id);
 const payOf = (S, id) => S.pays.find(p => p.id === id);
 const catOf = (S, kind, id) => S.cats[kind].find(c => c.id === id);
 const outAcct = (S, x) => x.acct || ((payOf(S, x.pay) || {}).acct) || '';
-function migrate(S) { S.cats.out.forEach((c, i) => { if (typeof c.ci !== 'number') { const p = PALETTE.indexOf(c.color), o = OLDPAL.indexOf(c.color); c.ci = p >= 0 ? p : o >= 0 ? o : i % PALETTE.length; } }); if (!S.theme) S.theme = 'modern'; if (!S.recur) S.recur = []; if (!S.budget) S.budget = { base: {}, m: {} }; if (!S.budget.m) S.budget.m = {}; for (const a of S.accts) if (a.start === undefined) a.start = 0; for (const k of ['out', 'in']) for (const c of S.cats[k]) if (!c.subs) c.subs = [];
+function migrate(S) { (S.pays || []).forEach(p => { if (p.nob === undefined) p.nob = false; }); if (!S.palV) { S.cats.out.forEach((c, i) => { if (c.hex) { c.hexOld = c.hex; delete c.hex; } c.ci = i; }); S.palV = 2; } S.cats.out.forEach((c, i) => { if (typeof c.ci !== 'number') { const p = PALETTE.indexOf(c.color), o = OLDPAL.indexOf(c.color); c.ci = p >= 0 ? p : o >= 0 ? o : i % PALETTE.length; } }); if (!S.theme) S.theme = 'modern'; if (!S.recur) S.recur = []; if (!S.budget) S.budget = { base: {}, m: {} }; if (!S.budget.m) S.budget.m = {}; for (const a of S.accts) if (a.start === undefined) a.start = 0; for (const k of ['out', 'in']) for (const c of S.cats[k]) if (!c.subs) c.subs = [];
   if (S.tax && !S.tax.people) { S.tax.people = { h: { sal: 9000 * W, nt: 40 * W, fam: 1, leaveFrom: '', leaveTo: '', paidLeave: 0 }, w: { sal: 4494 * W, nt: 20 * W, fam: 1, leaveFrom: '2027-05', leaveTo: '2028-08', paidLeave: 0 } }; for (const y in S.tax.years) for (const p in S.tax.years[y]) { S.tax.years[y][p].gross = ''; } }
   if (S.tax && S.tax.std == null) S.tax.std = true;
   for (const a of S.accts) if (a.type === 'card' && !a.insts) a.insts = [];
@@ -623,6 +647,31 @@ function cardBudget(S, fid, m) {
   const budget = start + sent - paid;
   return { cards, start, sent, paid, budget, used, left: budget - used };
 }
+/* 결제수단 예산판: 예산 = 신용카드 묶음 예산 + 그 밖의 결제수단 예산, 사용 = 결제수단으로 적은 지출 (바우처 등 뺀 것은 제외) */
+const inBoard = p => p && !p.nob;
+function catBoard(S, m) {
+  const nm = addM(m, 1), items = {}, add = (cat, amt, r) => { const k = cat || '_'; const o = items[k] || (items[k] = { cat: k, amt: 0, recs: [] }); o.amt += amt; if (r) o.recs.push(r); };
+  let total = 0; const groups = [], seen = new Set();
+  for (const fid of [...new Set(S.accts.filter(a => a.type === 'card' && acctOf(S, a.payFrom)).map(a => a.payFrom))]) {
+    const cb = cardBudget(S, fid, m), cids = cb.cards.map(c => c.id);
+    if (!cb.sent && !cb.used && !cb.paid && cb.cards.every(c => c.off)) continue;
+    total += cb.budget; groups.push({ name: (acctOf(S, fid) || {}).name, budget: cb.budget, used: cb.used });
+    S.pays.filter(p => cids.includes(p.acct)).forEach(p => seen.add(p.id));
+    each(S, 'out', (x, bm) => { const ac = outAcct(S, x); if (!cids.includes(ac) || (x.pay && !inBoard(payOf(S, x.pay)))) return; for (const q of portions(x, bm)) if (q.bill === nm) add(x.cat, q.amt, { m: bm, key: x.grp || x.id, d: x.d, t: x.title || x.memo || '', memo: x.memo || '', pay: x.pay, acct: ac, amt: q.amt, k: q.k, n: q.n }); });
+    for (const q of openInsts(S)) if (cids.includes(q.card) && q.amts[nm]) { const k = q.months.indexOf(nm) + 1; add(q.cat, q.amts[nm], { init: true, d: '', t: q.name || '진행 중 할부', memo: '', acct: q.card, amt: q.amts[nm], k, n: q.months.length }); }
+  }
+  for (const p of S.pays) { if (seen.has(p.id) || !inBoard(p)) continue; const a = acctOf(S, p.acct);
+    const sent = a && a.type !== 'card' ? peekM(S, m).mv.filter(t => t.to === a.id && !t.auto && !t.adj && !t.plan).reduce((t, x) => t + N(x.amt), 0) : 0;
+    let used = 0; each(S, 'out', (x, bm) => { if (x.pay !== p.id) return; const n = Math.max(1, Math.floor(N(x.inst)) || 1), c0 = cycleOf(x.d || '', p.cycle), base = n > 1 ? Math.floor(N(x.amt) / n / 10) * 10 : N(x.amt);
+      for (let k = 0; k < n; k++) if (addM(c0, k) === m) { const v = k === n - 1 ? N(x.amt) - base * (n - 1) : base; used += v; add(x.cat, v, { m: bm, key: x.grp || x.id, d: x.d, t: x.title || x.memo || '', memo: x.memo || '', pay: p.id, amt: v, k: k + 1, n }); } });
+    const bud = N(p.budget) || sent; if (!bud && !used) continue; total += bud; groups.push({ name: p.name, budget: bud, used });
+  }
+  const list = Object.values(items).filter(o => o.amt).sort((x, y) => y.amt - x.amt); list.forEach(o => o.recs.sort((x, y) => (y.d || '').localeCompare(x.d || '')));
+  const spent = list.reduce((t, o) => t + o.amt, 0);
+  return { total, spent, left: total - spent, items: list, groups };
+}
+/* 칸 나누기: 1칸 = 1만 원, 반올림해도 합이 맞게 */
+function cellSplit(vals, unit) { unit = unit || 10000; const tot = Math.round(vals.reduce((t, v) => t + Math.max(0, v), 0) / unit), raw = vals.map(v => Math.max(0, v) / unit), fl = raw.map(Math.floor); let left = tot - fl.reduce((t, v) => t + v, 0); raw.map((v, i) => [v - fl[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { fl[i]++; left--; } }); return fl; }
 /* 카드별 사용액: 카드사 이용기간(시작일) 기준, 할부는 매달 나눠서 */
 function cycleOf(d, c) { const m = d.slice(0, 7); c = Math.floor(N(c)); return c > 1 && +d.slice(8) >= c ? addM(m, 1) : m; }
 function payUse(S, payId, m) {
@@ -643,7 +692,7 @@ const today = new Date();
 const curM = today.getFullYear() + '-' + pad(today.getMonth() + 1);
 const todayStr = curM + '-' + pad(today.getDate());
 const bookM = today.getDate() >= 20 ? addM(curM, 1) : curM;
-let inbox = [], recQ = '', recAll = false, recCat = '', undoBuf = null, recView = 'cat';
+let inbox = [], recQ = '', recAll = false, recCat = '', undoBuf = null, recView = 'cat', budOpen = false;
 let tab = 'home', selM = null, editRec = null, homeMode = 'amt', setSub = 'cat', catKind = 'out', taxY = null, IX = null;
 
 const $ = id => document.getElementById(id);
@@ -684,7 +733,7 @@ const CH = (en, ko, r) => `<div class="ch"><b>${en}</b><span class="k">${ko}</sp
 
 const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 const big = v => { const t = won(v), i = t.lastIndexOf(','); return i < 0 ? t : t.slice(0, i) + `<span class="b3">${t.slice(i)}</span>`; };
-const THEMES = { modern: { pal: MODPAL, prin: 'repeating-linear-gradient(135deg,#111214 0 1.5px,#fff 1.5px 4px)', save: '#111214' }, retro: { pal: PALETTE, prin: '#8d9180', save: 'var(--red)' } };
+const THEMES = { modern: { pal: MODPAL, prin: 'repeating-linear-gradient(135deg,#5d636c 0 1.5px,#fff 1.5px 4px)', save: '#5d636c' }, retro: { pal: PALETTE, prin: '#8d9180', save: 'var(--red)' } };
 const TH = () => THEMES[S && S.theme === 'retro' ? 'retro' : 'modern'];
 const colOf = c => { if (c && c.hex) return c.hex; const p = TH().pal; return p[((c && c.ci) || 0) % p.length]; };
 const daysLeft = m => { if (m < curM) return 0; if (m === curM) return daysIn(curM) - today.getDate() + 1; if (m === addM(curM, 1)) return daysIn(curM) - today.getDate() + 1 + daysIn(m); return 0; };
@@ -862,15 +911,16 @@ function vHomeModern() {
   let dots = ''; if (base) { let acc = 0, k = 0; for (const s of segs) { acc += s.v; const to = Math.round(acc / base * 100); for (; k < to; k++) dots += `<i style="${s.col ? '--cc:' + s.col : ''}"></i>`; } for (; k < 100; k++) dots += '<i></i>'; }
   const maxS = Math.max(1, ...yf.map(x => Math.max(0, x.save)));
   const pct = bT ? Math.min(100, sT / bT * 100) : 0;
+  const cbd = catBoard(S, m), cpct = cbd.total > 0 ? Math.min(100, cbd.spent / cbd.total * 100) : 0;
   let h = `<div class="g">
-  <div class="c dark k4 kpi"><div class="l">${mShort(m)} 남은 예산</div><div class="v num" style="font-size:38px">${lT < 0 ? '−' : ''}${won(Math.abs(lT))}<small>원</small></div>
-   <div class="trk" style="margin:16px 0 8px;background:rgba(255,255,255,.14)"><i style="width:${pct.toFixed(1)}%;background:${lT < 0 ? 'var(--acc)' : '#fff'}"></i></div>
-   <div class="s num">예산 ${won(bT)} 중 ${won(sT)} 사용 · ${Math.round(pct)}%</div>
+  <div class="c dark k4 kpi" data-a="tab" data-v="rec" style="cursor:pointer"><div class="l">${mShort(m)} 남은 카드 예산</div><div class="v num" style="font-size:38px">${cbd.left < 0 ? '−' : ''}${won(Math.abs(cbd.left))}<small>원</small></div>
+   <div class="trk" style="margin:16px 0 8px;background:rgba(255,255,255,.14)"><i style="width:${cpct.toFixed(1)}%;background:#fff"></i></div>
+   <div class="s num">${cbd.total > 0 ? '카드 예산 ' + won(cbd.total) + ' 중 ' + won(cbd.spent) + ' 사용 · ' + Math.round(cpct) + '%' : '월급 분할로 카드 결제계좌에 보내면 예산이 잡힙니다'}</div>
    ${overs.length ? `<div style="margin-top:12px"><span class="now">초과</span> <span class="sm">${overs.map(c => esc(c.name) + ' ' + manU(spentOf(c.id, m) - budgetOf(S, c.id, m))).join(' · ')}</span></div>` : ''}</div>
   <div class="c k4"><div class="stat"><span class="ic">${ic2('inc')}</span><div class="grow"><div class="sm mute">수입</div><div class="v num">${won(f.incT)}</div></div><span class="sm mute">${Y}년 ${manU(ys.inc)}</span></div>
-   <div class="stat"><span class="ic">${ic2('out')}</span><div class="grow"><div class="sm mute">지출</div><div class="v num">${won(f.spend)}</div></div><span class="tag">${pc(f.spend) || '-'}</span></div>
+   <div class="stat"><span class="ic">${ic2('out')}</span><div class="grow"><div class="sm mute">지출</div><div class="v num">${won(f.spend)}</div></div>${pc(f.spend) ? `<span class="tag">수입의 ${pc(f.spend)}</span>` : ''}</div>
    <div class="stat"><span class="ic">${ic2('nw')}</span><div class="grow"><div class="sm mute">순자산</div><div class="v num">${nw.net < 0 ? '−' : ''}${won(Math.abs(nw.net))}</div></div><span class="sm mute">부채 ${manU(nw.debt)}</span></div></div>
-  <div class="c orange k4 kpi"><div class="l">${mShort(m)} 저축</div><div class="v num" style="font-size:38px">${won(f.save)}<small>원</small></div><div class="s">누적 ${manU(f.cum != null ? f.cum : 0)} · 수입의 ${pc(f.save) || '-'} · 대출 원금 ${manU(f.prin)}</div>
+  <div class="c orange k4 kpi"><div class="l">${mShort(m)} 저축</div><div class="v num" style="font-size:38px">${won(f.save)}<small>원</small></div><div class="s">누적 ${manU(f.cum != null ? f.cum : 0)}${pc(f.save) ? ' · 수입의 ' + pc(f.save) : ''} · 대출 원금 ${manU(f.prin)}</div>
    <div class="bars" style="margin-top:16px">${yf.map(x => `<i class="${x.m === m ? 'cur' : ''}" style="height:${Math.max(3, Math.max(0, x.save) / maxS * 56)}px" title="${mShort(x.m)} ${manU(x.save)}"></i>`).join('')}</div></div>
   <div class="c k8">${CH('연간 추이', Y + '년 월별 수입·지출·저축', `<div class="seg" style="margin:0"><button data-a="hm" data-v="amt" aria-pressed="${homeMode === 'amt'}">금액</button><button data-a="hm" data-v="pct" aria-pressed="${homeMode === 'pct'}">비율 %</button></div>`)}
    <svg id="yc" class="yc" width="100%" height="230" role="img" aria-label="${Y}년 월별 수입, 지출, 대출 원금, 저축 막대그래프"></svg>
@@ -935,9 +985,32 @@ function vRec() {
    <div class="chipw" style="margin-bottom:6px"><button class="pill" data-a="rcat" data-v="" aria-pressed="${!recCat}">전체 항목</button>${S.cats.out.map(c => `<button class="pill" data-a="rcat" data-v="${c.id}" aria-pressed="${recCat === c.id}"><span class="dot" style="--cc:${colOf(c)}"></span>${esc(c.name)}</button>`).join('')}</div>`;
   return `<div class="g">${pc ? `<div class="c dark" data-a="ibopen" style="cursor:pointer;display:flex;align-items:center;gap:12px"><div class="grow"><div class="l sm">카드 내역 검토</div><div style="font-size:18px;font-weight:800">${pc}건이 기다리고 있습니다</div></div><span>›</span></div>` : ''}
   ${isClosed(m) ? `<div class="c" style="display:flex;align-items:center;gap:10px"><span class="now">마감</span><span class="grow sm">${mShort(m)} 장부는 마감했습니다. 고치려면 아래 월말 점검에서 마감을 풀어 주세요.</span></div>` : ''}
-  ${searching ? '' : `<div class="seg" style="grid-column:1/-1;margin:0"><button data-a="rview" data-v="cat" aria-pressed="${recView !== 'pay'}">카테고리별</button><button data-a="rview" data-v="pay" aria-pressed="${recView === 'pay'}">카드별</button></div>` + (recView === 'pay' ? payBoard(m) : (bb.g || `<div class="c"><div class="empty">칸으로 볼 예산이 없습니다. 예산 탭에서 체크하고 금액을 넣어 주세요.</div></div>`) + (bb.r ? `<div class="c">${CH('Others', '그 밖의 항목')}${bb.r}</div>` : ''))}
+  ${searching ? '' : `<div class="seg" style="grid-column:1/-1;margin:0"><button data-a="rview" data-v="cat" aria-pressed="${recView !== 'pay'}">카테고리별</button><button data-a="rview" data-v="pay" aria-pressed="${recView === 'pay'}">카드별</button></div>` + (recView === 'pay' ? payBoard(m) : catBoardHTML(m) + `<div class="c" style="grid-column:1/-1"><div class="rw" data-a="budtog" role="button" tabindex="0" style="cursor:pointer;border:0;padding:0"><b class="grow">카테고리별 예산</b><span class="sm mute">${budOpen ? '접기 ▴' : '펼치기 ▾'}</span></div></div>` + (budOpen ? (bb.g || `<div class="c"><div class="empty">칸으로 볼 예산이 없습니다. 예산 탭에서 체크하고 금액을 넣어 주세요.</div></div>`) + (bb.r ? `<div class="c">${CH('Others', '그 밖의 항목')}${bb.r}</div>` : '') : ''))}
   <div class="c">${CH('Records', searching ? '찾은 기록 ' + gs.length + '건' : mShort(m) + ' 기록', `<span class="sm mute num">${searching ? '지출 합계 ' + won(sumOut) : '수입 ' + won(f.incT) + ' · 지출 ' + won(f.spend)}</span>`)}${bar}${list || '<div class="empty">' + (searching ? '찾는 기록이 없습니다.' : '기록이 없습니다. + 로 적어 주세요.') + '</div>'}<button class="btn sm gh" data-a="csv" style="margin-top:10px">CSV 저장</button></div>
   ${searching ? '' : monthCheck(m)}</div>`;
+}
+function outsideBoard(m) { const r = []; each(S, 'out', (x, bm) => { if (bm !== m) return; const p = x.pay && payOf(S, x.pay); if (x.pay ? p && p.nob : x.acct) r.push({ m: bm, key: x.grp || x.id, d: x.d, t: x.title || x.memo || '', memo: x.memo || '', pay: x.pay, acct: x.acct, cat: x.cat, amt: N(x.amt), n: 1 }); }); return r.sort((a, b) => (b.d || '').localeCompare(a.d || '')); }
+function catGrid(n, col, cls) { let h = ''; for (let i = 0; i < n; i++) h += `<i${cls ? ` class="${cls}"` : ''}${col ? ` style="background:${col}"` : ''}></i>`; return `<div class="cbg">${h}</div>`; }
+function catBoardHTML(m) {
+  const b = catBoard(S, m), cells = cellSplit(b.items.map(o => o.amt)), tc = Math.round(Math.max(0, b.total) / 1e4), used = cells.reduce((t, v) => t + v, 0), over = b.left < 0;
+  const nameOf = k => k === '_' ? '분류 없음' : catName('out', k), colK = k => k === '_' ? 'var(--mute)' : ccOf(k);
+  const rows = b.items.map((o, i) => `<div class="cbr" data-a="cbrec" data-v="${esc(o.cat)}" role="button" tabindex="0"><div class="cbh"><span class="dot" style="--cc:${colK(o.cat)}"></span><b>${esc(nameOf(o.cat))}</b><span class="num">${won(o.amt)}</span><span class="sm mute">${o.recs.length}건</span><span class="grow"></span><span class="sm mute">기록 ›</span></div>${catGrid(cells[i], colK(o.cat))}</div>`).join('');
+  const rest = over ? `<div class="cbr"><div class="cbh"><b class="red">초과</b><span class="num red">${won(-b.left)}</span><span class="grow"></span><span class="sm mute">다음 월급 분할 때 더해서 보내세요</span></div>${catGrid(Math.max(0, used - tc), '', 'ov')}</div>`
+    : `<div class="cbr"><div class="cbh"><b>남은 칸</b><span class="num">${won(b.left)}</span></div>${catGrid(Math.max(0, tc - used), '', 'em')}</div>`;
+  const ob = outsideBoard(m), obT = ob.reduce((t, x) => t + x.amt, 0);
+  return `<div class="c" style="grid-column:1/-1">${CH('Budget', mShort(m) + ' 카드 예산')}
+    <div class="cbtop"><div><span class="cbbig num ${over ? 'red' : ''}">${over ? '−' + won(-b.left) : won(b.left)}</span><span class="sm mute">${over ? '초과' : '남은 예산'}</span></div><div class="num mute">/ ${won(b.total)} 총예산</div></div>
+    <div class="sm mute num">${b.groups.map(g => esc(g.name) + ' ' + won(g.budget)).join(' · ') || '월급 분할로 카드 결제계좌에 보낸 돈이 없습니다'} · 1칸 = 1만 원 · ${tc}칸</div>
+    ${b.total > 0 || b.items.length ? rows + rest : '<div class="empty">이 달 예산이 아직 없습니다. 월급 분할로 카드 결제계좌에 보내면 예산이 잡힙니다.</div>'}
+    ${ob.length ? `<div class="rw" data-a="cbrec" data-v="__out" style="cursor:pointer;margin-top:10px"><span class="grow sm">판에 안 넣는 지출 <span class="mute">(통장에서 바로 나간 돈, 바우처)</span></span><span class="num">${won(obT)}</span><span class="sm mute">${ob.length}건 ›</span></div>` : ''}</div>`;
+}
+function cbSheet(cat) {
+  const m = selM, b = catBoard(S, m), o = cat === '__out' ? { recs: outsideBoard(m), amt: 0 } : b.items.find(x => x.cat === cat) || { recs: [], amt: 0 };
+  if (cat === '__out') o.amt = o.recs.reduce((t, x) => t + x.amt, 0);
+  const ttl = cat === '__out' ? '판에 안 넣는 지출' : cat === '_' ? '분류 없음' : catName('out', cat);
+  const rows = o.recs.map(r => `<div class="rw"${r.init ? '' : ` data-a="gedit" data-v="${esc(r.key)}" data-m="${r.m}" style="cursor:pointer"`}><div class="grow"><div>${esc(r.t || r.memo || (cat === '__out' ? catName('out', r.cat) : '-'))}</div><div class="sm mute">${r.d ? dShort(r.d) + ' · ' : ''}${esc(r.pay ? payName(r.pay) : r.acct ? acctName(r.acct) + (r.init ? '' : '에서') : '')}${r.n > 1 ? ' · 할부 ' + r.k + '/' + r.n : ''}${r.init ? ' · 진행 중 할부' : ''}</div></div><b class="num">${won(r.amt)}</b></div>`).join('');
+  editRec = { kind: 'cb' };
+  return `${CH('Records', mShort(m) + ' ' + esc(ttl), `<b class="num">${won(o.amt)}</b>`)}${rows || '<div class="empty">기록이 없습니다.</div>'}<div class="note">할부는 이번 달 몫만 들어갑니다. 줄을 누르면 고칠 수 있습니다.</div><div style="display:flex;margin-top:12px"><button class="btn gh" data-a="close" style="margin-left:auto">닫기</button></div>`;
 }
 function payBoard(m) {
   const B = balances(S), done = new Set(), out = [];
@@ -1149,7 +1222,7 @@ function saveInc() {
 function vBud() {
   const m = selM, f = monthFlow(S, m, ix()), cs = [...S.cats.out].sort((a, b) => (b.grid ? 1 : 0) - (a.grid ? 1 : 0)), tot = S.cats.out.reduce((a, c) => a + budgetOf(S, c.id, m), 0);
   const rows = cs.map(c => { const v = budgetOf(S, c.id, m); return `<div class="rw"><span class="ckw"><button class="ck" role="checkbox" aria-checked="${!!c.grid}" data-a="bgrid" data-v="${c.id}" aria-label="${esc(c.name)} 칸으로 보기">✓</button></span><div class="grow" style="--cc:${colOf(c)}"><div style="display:flex;align-items:center;font-weight:700"><span class="dot"></span>${esc(c.name)}</div><div class="sm mute">${c.grid ? '칸으로 보기' : '아래쪽 목록'}${v ? ' · ' + Math.round(v / W) + '칸' : ''}</div></div><input class="f amt num" style="width:130px" inputmode="numeric" data-bud="${c.id}" value="${won(v)}" aria-label="${esc(c.name)} 예산"></div>`; }).join('');
-  return `<div class="g"><div class="c dark k4 kpi"><div class="l">${mShort(m)} 예산 합계</div><div class="v num">${man(tot)}<small>만</small></div><div class="s num">${f.incT ? '수입 ' + manU(f.incT) + '의 ' + Math.round(tot / f.incT * 100) + '%' : '수입 기록 전'}</div></div>
+  return `<div class="g"><div class="c dark k4 kpi" style="align-self:start"><div class="l">${mShort(m)} 예산 합계</div><div class="v num">${man(tot)}<small>만</small></div><div class="s num">${f.incT ? '수입 ' + manU(f.incT) + '의 ' + Math.round(tot / f.incT * 100) + '%' : '수입 기록 전'}</div></div>
   <div class="c k8">${CH('Budget', mShort(m) + ' 대분류 예산', '<span class="sm mute">1칸 = 1만 원</span>')}${rows}
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn sm gh" data-a="bcopy">지난달 예산 가져오기</button></div>
   <div class="note">체크한 항목은 기록 탭에서 네모 칸으로, 체크하지 않은 항목은 아래쪽 목록으로 보입니다. 예산은 달마다 따로 넣습니다. 넣지 않은 달은 0원입니다.</div></div></div>`;
@@ -1194,7 +1267,7 @@ function vTax() {
 }
 
 /* ---------- SETTINGS ---------- */
-const APPV = 'v7 · 2026-12-30';
+const APPV = 'v10 · 2026-12-30';
 const WHO = [['h', '혀누'], ['w', '혜린']], WHOJ = [...WHO, ['j', '공용']];
 const ordB = (list, i) => `<span class="ord"><button class="x" data-a="ord" data-v="${list}|${i}|-1" aria-label="위로">↑</button><button class="x" data-a="ord" data-v="${list}|${i}|1" aria-label="아래로">↓</button></span>`;
 const offB = (path, on) => `<button class="btn sm gh" data-a="offtog" data-v="${path}" aria-pressed="${!!on}">${on ? '사용 안 함 · 켜기' : '사용 안 함'}</button>`;
@@ -1250,7 +1323,7 @@ function setPays() {
     h += `<div class="ed"${p.off ? ' style="opacity:.55"' : ''}><div class="l2" style="grid-template-columns:minmax(0,1fr) auto"><input class="f" data-set="pays.${i}.name" data-kind="text" value="${esc(p.name)}" aria-label="이름"><div style="display:flex;gap:4px">${ordB('pays', i)}<button class="x" data-a="pdel" data-v="${i}">삭제</button></div></div><div class="l3"><select class="f" data-set="pays.${i}.owner" data-kind="text" aria-label="명의">${opt(WHO, p.owner)}</select><select class="f" data-set="pays.${i}.kind" data-kind="text" aria-label="종류">${opt(PK, p.kind)}</select><select class="f" data-set="pays.${i}.acct" data-kind="text" aria-label="연결">${opt(acO, la ? p.acct : '', '연결 없음')}</select></div>
     ${bad ? '<div class="sm red">연결 확인 필요 · 연결했던 계좌가 지워졌습니다. 다시 골라 주세요.</div>' : ''}${badCr ? '<div class="sm red">신용카드는 통장이 아니라 카드에 연결해야 카드값이 계산됩니다.</div>' : ''}
     <div class="l2"><label class="sm mute">월 예산<input class="f amt num" inputmode="numeric" data-set="pays.${i}.budget" data-kind="amt" value="${p.budget ? won(p.budget) : ''}" placeholder="비우면 사용액만"></label><label class="sm mute">이용기간 시작일<input class="f num" inputmode="numeric" data-set="pays.${i}.cycle" data-kind="num" value="${esc(p.cycle || '')}" placeholder="비우면 1일"></label></div>
-    <div style="margin-top:6px">${offB('pays.' + i, p.off)}</div></div>`; });
+    <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${offB('pays.' + i, p.off)}<button class="pill" data-a="nobtog" data-v="${i}" aria-pressed="${!!p.nob}">예산에서 빼기</button></div>${p.nob ? '<div class="sm mute">이 결제수단으로 적은 기록은 카드 예산판에 들어가지 않습니다.</div>' : ''}</div>`; });
   return h + `<button class="btn sm gh" data-a="padd" style="margin-top:8px">+ 결제수단 추가</button></div>`;
 }
 function setBk() {
@@ -1336,6 +1409,9 @@ document.addEventListener('click', async e => {
   if (a === 'iedit') { for (const m in S.months) { const r = (S.months[m].inc || []).find(q => q.id === v); if (r) { editRec = Object.assign({ kind: 'inc', _new: false, _m: m, book: m }, clone(r)); openSheet(incForm()); return; } } return; }
   if (a === 'isave') { saveInc(); return; }
   if (a === 'rview') { recView = v; render(); return; }
+  if (a === 'nobtog') { const p = S.pays[+v]; p.nob = !p.nob; reM(); return; }
+  if (a === 'budtog') { budOpen = !budOpen; render(); return; }
+  if (a === 'cbrec') { openSheet(cbSheet(v)); return; }
   if (a === 'sladd') { readInc(); x.lines.push({ kind: 'mv', to: '', amt: null, memo: '' }); openSheet(incForm()); return; }
   if (a === 'sldel') { readInc(); x.lines.splice(+v, 1); if (!x.lines.length) x.lines.push({ kind: 'mv', to: '', amt: null, memo: '' }); openSheet(incForm()); return; }
   if (a === 'slprev') { readInc(); const pm = addM(x.book, -1), sp = g => g.inc.length && (g.mv.length || g.out.length), pg = groups(pm, null).find(g => sp(g) && g.inc[0].acct === x.acct) || groups(pm, null).find(sp); if (!pg) { toast(mShort(pm) + '에 월급 분할 기록이 없습니다'); return; } x.lines = [...pg.mv.map(t => ({ kind: 'mv', to: t.to, amt: N(t.amt), memo: t.memo && !/^→/.test(t.memo) ? t.memo : '' })), ...pg.out.map(t => ({ kind: 'out', cat: t.cat, sub: t.sub || '', amt: N(t.amt), memo: t.memo || '' }))]; openSheet(incForm()); toast(mShort(pm) + ' 분할을 불러왔습니다'); return; }
