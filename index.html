@@ -462,24 +462,24 @@ function portions(x, book) {
 function spendIndex(S) {
   const ix = {};
   each(S, 'out', (x, m) => { for (const p of portions(x, m)) { const o = ix[p.bud] || (ix[p.bud] = { cat: {}, total: 0 }); o.cat[x.cat] = (o.cat[x.cat] || 0) + p.amt; o.total += p.amt; } });
-  for (const q of openInsts(S)) if (!q.noSpend && q.cat) for (const m of q.months) { const o = ix[m] || (ix[m] = { cat: {}, total: 0 }); o.cat[q.cat] = (o.cat[q.cat] || 0) + N(q.amt); o.total += N(q.amt); }
+  for (const q of openInsts(S)) if (!q.noSpend && q.cat) for (const m of q.months) { const o = ix[m] || (ix[m] = { cat: {}, total: 0 }); o.cat[q.cat] = (o.cat[q.cat] || 0) + q.amts[m]; o.total += q.amts[m]; }
   return ix;
 }
 const budgetOf = (S, cat, m) => { const o = S.budget.m[m]; return o && typeof o[cat] === 'number' ? o[cat] : 0; };
 const isOverride = (S, cat, m) => { const o = S.budget.m[m]; return !!(o && typeof o[cat] === 'number'); };
 /* 초기 설정에 넣은 진행 중 할부: 시작 월부터 남은 횟수만큼 매달 청구 */
-function openInsts(S) { const out = []; for (const a of S.accts) if (a.type === 'card') for (const q of (a.insts || [])) { const n = Math.max(0, Math.floor(N(q.left))); if (!n || !N(q.amt)) continue; const months = []; for (let k = 0; k < n; k++) months.push(addM(S.start, k)); out.push(Object.assign({ card: a.id, months }, q)); } return out; }
-const instBill = (S, cardId, m) => openInsts(S).filter(q => q.card === cardId && q.months.includes(m)).reduce((t, q) => t + N(q.amt), 0);
+function openInsts(S) { const out = []; for (const a of S.accts) if (a.type === 'card') for (const q of (a.insts || [])) { const n = Math.max(0, Math.floor(N(q.left))), rest = N(q.rest) || N(q.amt) * n; if (!n || !rest) continue; const base = Math.floor(rest / n / 10) * 10, months = [], amts = {}; for (let k = 0; k < n; k++) { const m = addM(S.start, k); months.push(m); amts[m] = k === n - 1 ? rest - base * (n - 1) : base; } out.push(Object.assign({}, q, { card: a.id, months, amts, rest, monthly: base })); } return out; }
+const instBill = (S, cardId, m) => openInsts(S).filter(q => q.card === cardId && q.months.includes(m)).reduce((t, q) => t + q.amts[m], 0);
 function statement(S, cardId, bill) { let s = instBill(S, cardId, bill); each(S, 'out', (x, m) => { if (outAcct(S, x) === cardId) for (const p of portions(x, m)) if (p.bill === bill) s += p.amt; }); return s; }
 const billAmt = (S, c, m) => statement(S, c.id, m) + (m === S.start ? N(c.start) : 0);
 function installments(S, curM) { const out = []; each(S, 'out', (x, m) => { if (!(N(x.inst) > 1)) return; const ps = portions(x, m), left = ps.filter(p => p.bill > curM); if (left.length) out.push({ x, left: left.length, n: ps.length, rest: left.reduce((a, p) => a + p.amt, 0), monthly: ps[0].amt }); });
-  for (const q of openInsts(S)) { const left = q.months.filter(m => m >= curM); if (left.length) out.push({ x: { title: q.name, memo: q.name, cat: q.cat, acct: q.card }, left: left.length, n: q.months.length, rest: left.length * N(q.amt), monthly: N(q.amt), init: true }); }
+  for (const q of openInsts(S)) { const left = q.months.filter(m => m >= curM); if (left.length) out.push({ x: { title: q.name, memo: q.name, cat: q.cat, acct: q.card }, left: left.length, n: q.months.length, rest: left.reduce((t, m) => t + q.amts[m], 0), monthly: q.monthly, init: true }); }
   return out; }
 
 /* 잔액: 시작 잔액 + 기록 */
 function balances(S) {
   const b = {}; for (const a of S.accts) b[a.id] = N(a.start);
-  for (const q of openInsts(S)) if (q.card in b) b[q.card] += N(q.amt) * q.months.length;
+  for (const q of openInsts(S)) if (q.card in b) b[q.card] += q.rest;
   const T = id => (acctOf(S, id) || {}).type, debt = id => DEBTT.includes(T(id));
   each(S, 'inc', x => { if (x.acct in b) b[x.acct] += N(x.amt); });
   each(S, 'mv', x => { const v = N(x.amt); if (x.from in b) b[x.from] += debt(x.from) ? v : -v; if (x.to in b) b[x.to] += debt(x.to) ? -v : v; });
@@ -1209,7 +1209,7 @@ function setAccts() {
 }
 function instEd(a, i) {
   const L = a.insts || [];
-  return `<div class="insb" style="margin-top:8px;padding:10px 12px;background:var(--panel)"><div class="sm" style="font-weight:600">진행 중인 할부 <span class="mute" style="font-weight:400">· 2027년 1월 결제분부터 남은 횟수</span></div>${L.map((q, j) => `<div class="l3" style="margin-top:6px"><input class="f" data-set="accts.${i}.insts.${j}.name" data-kind="text" value="${esc(q.name || '')}" placeholder="품목" aria-label="품목"><input class="f amt num" inputmode="numeric" data-set="accts.${i}.insts.${j}.amt" data-kind="amt" value="${won(q.amt)}" placeholder="한 달 금액" aria-label="한 달 금액"><input class="f num" inputmode="numeric" data-set="accts.${i}.insts.${j}.left" data-kind="num" value="${esc(q.left || '')}" placeholder="남은 횟수" aria-label="남은 횟수"></div><div class="l2" style="grid-template-columns:minmax(0,1fr) auto auto"><select class="f" data-set="accts.${i}.insts.${j}.cat" data-kind="text" aria-label="카테고리">${opt(S.cats.out.map(c => [c.id, c.name]), q.cat, '카테고리')}</select><button class="btn sm gh" data-a="instsp" data-v="${i}|${j}" aria-pressed="${!!q.noSpend}">${q.noSpend ? '지출에서 뺌' : '지출에 넣음'}</button><button class="x" data-a="instdel" data-v="${i}|${j}">빼기</button></div>`).join('')}<button class="btn sm gh" data-a="instadd" data-v="${i}" style="margin-top:8px">+ 할부 추가</button>${L.length ? `<div class="sm mute" style="margin-top:6px">매달 ${won(L.reduce((t, q) => t + (N(q.left) ? N(q.amt) : 0), 0))}원이 카드값에 더해지고, 남은 할부 ${won(L.reduce((t, q) => t + N(q.amt) * Math.max(0, Math.floor(N(q.left))), 0))}원이 카드 부채에 잡힙니다.</div>` : ''}</div>`;
+  return `<div class="insb" style="margin-top:8px;padding:10px 12px;background:var(--panel)"><div class="sm" style="font-weight:600">진행 중인 할부 <span class="mute" style="font-weight:400">· 카드사 앱의 잔여 할부액과 남은 횟수(1월 결제분 포함)를 그대로 넣으세요. 시작 잔액에는 넣지 않습니다</span></div>${L.map((q, j) => `<div class="l3" style="margin-top:6px"><input class="f" data-set="accts.${i}.insts.${j}.name" data-kind="text" value="${esc(q.name || '')}" placeholder="품목" aria-label="품목"><input class="f amt num" inputmode="numeric" data-set="accts.${i}.insts.${j}.rest" data-kind="amt" value="${won(N(q.rest) || N(q.amt) * Math.max(0, Math.floor(N(q.left))))}" placeholder="잔여 할부액" aria-label="잔여 할부액"><input class="f num" inputmode="numeric" data-set="accts.${i}.insts.${j}.left" data-kind="num" value="${esc(q.left || '')}" placeholder="남은 횟수" aria-label="남은 횟수"></div><div class="l2" style="grid-template-columns:minmax(0,1fr) auto auto"><select class="f" data-set="accts.${i}.insts.${j}.cat" data-kind="text" aria-label="카테고리">${opt(S.cats.out.map(c => [c.id, c.name]), q.cat, '카테고리')}</select><button class="btn sm gh" data-a="instsp" data-v="${i}|${j}" aria-pressed="${!!q.noSpend}">${q.noSpend ? '지출에서 뺌' : '지출에 넣음'}</button><button class="x" data-a="instdel" data-v="${i}|${j}">빼기</button></div>`).join('')}<button class="btn sm gh" data-a="instadd" data-v="${i}" style="margin-top:8px">+ 할부 추가</button>${(() => { const Q = openInsts(S).filter(q => q.card === a.id); return Q.length ? `<div class="sm mute" style="margin-top:6px">${Q.map(q => esc(q.name || '할부') + ' 매달 약 ' + won(q.monthly) + '원 × ' + q.months.length + '회').join(' · ')} · 남은 할부 ${won(Q.reduce((t, q) => t + q.rest, 0))}원이 카드 부채에 잡힙니다.</div>` : ''; })()}</div>`;
 }
 function setPays() {
   const acO = S.accts.filter(a => ['bank', 'save', 'other', 'card'].includes(a.type)).map(a => [a.id, a.name + (a.type === 'card' ? ' (카드)' : a.type === 'other' ? ' (기타 자산)' : '')]);
@@ -1352,7 +1352,7 @@ document.addEventListener('click', async e => {
   if (a === 'adel') { S.accts.splice(+v, 1); reM(); return; }
   if (a === 'ord') { const [path, i, d] = v.split('|'), arr = path.split('.').reduce((o, k) => o[k], S), j = +i + +d; if (j < 0 || j >= arr.length) return; const [it] = arr.splice(+i, 1); arr.splice(j, 0, it); IX = null; reM(); return; }
   if (a === 'offtog') { const o = v.split('.').reduce((q, k) => q[k], S); o.off = !o.off; reM(); toast(o.off ? '사용 안 함으로 바꿨습니다. 지난 기록은 그대로입니다' : '다시 사용합니다'); return; }
-  if (a === 'instadd') { const q = S.accts[+v]; (q.insts = q.insts || []).push({ id: uid(), name: '', amt: 0, left: 0, cat: '' }); reM(); return; }
+  if (a === 'instadd') { const q = S.accts[+v]; (q.insts = q.insts || []).push({ id: uid(), name: '', rest: 0, left: 0, cat: '' }); reM(); return; }
   if (a === 'instdel') { const [i, j] = v.split('|'); S.accts[+i].insts.splice(+j, 1); IX = null; reM(); return; }
   if (a === 'instsp') { const [i, j] = v.split('|'), q = S.accts[+i].insts[+j]; q.noSpend = !q.noSpend; IX = null; reM(); return; }
   if (a === 'asub') { const q = S.accts[+v]; q.sub = !q.sub; reM(); return; }
