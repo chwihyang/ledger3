@@ -1,4 +1,4 @@
-const V = "lg3-enc-v17", FOG = "fog-v1";
+const V = "lg3-enc-v20", FOG = "ro-v2";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./config.js", "./fbshell.js", "./firebase-app-compat.js", "./firebase-auth-compat.js", "./firebase-firestore-compat.js", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 // 설치할 때는 브라우저 캐시를 건너뛰고 새 파일을 받는다
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())); });
@@ -9,9 +9,9 @@ self.addEventListener("fetch", e => {
   const own = u.origin === location.origin, cdn = u.hostname === "cdn.jsdelivr.net";
   if (!own && !cdn) return;
   const root = new URL("./", location).pathname;
-  // 게임모드 파일(game/)은 따로 보관: 그림은 한 번 받으면 계속 쓰고, 코드는 인터넷이 되면 새로 받는다
-  if (own && u.pathname.startsWith(root + "game/")) {
-    const pic = /\.(png|woff2)$/.test(u.pathname);
+  // 게임모드 파일(ro/)은 따로 보관: 그림은 한 번 받으면 계속 쓰고, 코드는 인터넷이 되면 새로 받는다
+  if (own && u.pathname.startsWith(root + "ro/")) {
+    const pic = /\.(png|webp|woff2)$/.test(u.pathname);
     e.respondWith(caches.open(FOG).then(async c => {
       const hit = await c.match(r, { ignoreSearch: true });
       if (pic && hit) return hit;

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>꽃돌 광장</title>
+<style>
+@font-face{font-family:G;src:url(g11.woff2) format('woff2');font-display:swap}
+@font-face{font-family:G;font-weight:700;src:url(g11b.woff2) format('woff2');font-display:swap}
+:root{--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);
+--wb:#7f93ad;--wt1:#dfe7f1;--wt2:#b9c7da;--ink:#2d3442;--mut:#6b7486;--hp:#4f86d9;--sp:#4fb0d9;--exp:#7cc24f}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#cfc8bb;font-family:G,system-ui,sans-serif;color:var(--ink);font-size:12px;-webkit-user-select:none;user-select:none;touch-action:none}
+canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block;image-rendering:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.win{position:fixed;z-index:20;background:rgba(255,255,255,.94);border:1px solid var(--wb);border-radius:6px;box-shadow:0 2px 0 rgba(40,50,70,.25),0 6px 18px rgba(30,40,60,.2);min-width:180px;overflow:hidden}
+.win[hidden]{display:none}
+.wt{display:flex;align-items:center;gap:6px;height:22px;padding:0 6px 0 8px;background:linear-gradient(180deg,var(--wt1),var(--wt2));border-bottom:1px solid var(--wb);font-size:12px;cursor:move;touch-action:none}
+.wt b{flex:1;font-weight:700;color:#24324a}
+.wt .x{width:16px;height:16px;border-radius:50%;border:1px solid #6e83a3;background:radial-gradient(circle at 40% 35%,#fff,#c7d3e4);font-size:10px;line-height:13px;text-align:center;color:#3a4a66}
+.wb{padding:8px 10px}
+.row{display:flex;align-items:center;gap:6px}
+.sp{flex:1}
+.mut{color:var(--mut)}
+.bar{position:relative;height:10px;background:#e8ecf2;border:1px solid #9fb0c7;border-radius:5px;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.bar.hp i{background:linear-gradient(180deg,#8fb8f0,var(--hp))}
+.bar.sp i{background:linear-gradient(180deg,#a6dcf0,var(--sp))}
+.bar.ex i{background:linear-gradient(180deg,#b9e08f,var(--exp))}
+.bar.jb i{background:linear-gradient(180deg,#f0d58f,#d9a94f)}
+.bar.wt i{background:linear-gradient(180deg,#f0b0a0,#d96b4f)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:24px;padding:0 10px;border:1px solid #8b9bb3;border-radius:4px;background:linear-gradient(180deg,#fff,#dde5ef);color:#24324a;font-size:12px;white-space:nowrap}
+.btn:active{background:linear-gradient(180deg,#dde5ef,#fff)}
+.btn.pr{border-color:#4a6fa5;background:linear-gradient(180deg,#e9f1ff,#b7cdf0)}
+.btn[disabled]{opacity:.45}
+.tag{display:inline-block;font-size:10px;padding:0 5px;border-radius:3px;background:#eef2f7;border:1px solid #c4cfdd;color:#4a5874}
+/* 기본정보 */
+#info{left:calc(8px + var(--l));top:calc(8px + var(--t));width:236px}
+#info .nm{font-weight:700;font-size:13px}
+#info .lines{display:grid;grid-template-columns:22px 1fr auto;gap:3px 6px;align-items:center;margin-top:6px;font-size:11px}
+#info .lines b{font-weight:700;color:#3d4d6b}
+#menu{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:6px 8px 8px;border-top:1px solid #dbe2ec}
+#menu .btn{padding:0 4px;height:22px;font-size:11px;position:relative}
+#menu .btn em{position:absolute;right:-4px;top:-5px;min-width:14px;height:14px;border-radius:7px;background:#e0475b;color:#fff;font-style:normal;font-size:9px;line-height:14px;padding:0 3px}
+#ex{margin-top:6px;font-size:10px;color:#b0603a}
+/* 미니맵 */
+#mini{right:calc(8px + var(--r));top:calc(8px + var(--t));min-width:0;width:132px}
+#mini canvas{display:block;width:130px;height:100px}
+/* 채팅 */
+#chat{left:calc(8px + var(--l));bottom:calc(8px + var(--b));width:min(420px,calc(100vw - 16px));min-width:0}
+#chat .tabs{display:flex;gap:2px;padding:3px 4px 0;background:linear-gradient(180deg,var(--wt1),var(--wt2));border-bottom:1px solid var(--wb)}
+#chat .tabs button{padding:2px 8px;border:1px solid var(--wb);border-bottom:0;border-radius:4px 4px 0 0;background:#e8edf4;font-size:11px}
+#chat .tabs button[aria-selected=true]{background:#fff;font-weight:700}
+#chat .tabs .sp{cursor:move}
+#log{height:96px;overflow:auto;padding:4px 8px;font-size:11.5px;line-height:1.5;background:rgba(255,255,255,.9);-webkit-user-select:text;user-select:text;touch-action:pan-y}
+#log p{word-break:break-all}
+#log .w{color:#b8396a}#log .h{color:#2f63b5}#log .s{color:#4f8a2f}#log .t{color:#9aa3b3;font-size:10px;margin-left:4px}
+#log .sys{color:#7a6a3a}
+#chat .in{display:flex;gap:4px;padding:4px;border-top:1px solid #dbe2ec;background:#f4f6fa}
+#chat input{flex:1;min-width:0;height:26px;border:1px solid #9fb0c7;border-radius:4px;padding:0 6px;font:inherit;font-size:13px;background:#fff;-webkit-user-select:text;user-select:text}
+#emo{display:flex;gap:2px;padding:3px 4px;border-top:1px solid #dbe2ec;background:#f4f6fa;overflow-x:auto}
+#emo button{flex:none;width:30px;height:26px;border:1px solid #c4cfdd;border-radius:4px;background:#fff}
+#emo canvas{width:22px;height:22px;image-rendering:pixelated}
+/* 창 공통 */
+#dlg{left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 20px));max-height:calc(100vh - 40px);display:flex;flex-direction:column}
+#dlg[hidden]{display:none}
+#dlg .wb{overflow:auto;touch-action:pan-y}
+.list{display:flex;flex-direction:column;gap:4px}
+.li{display:flex;align-items:center;gap:8px;padding:5px 6px;border:1px solid #dbe2ec;border-radius:4px;background:#fafbfd}
+.li canvas{image-rendering:pixelated;flex:none}
+.li .nm{flex:1;min-width:0}
+.li .nm small{display:block;color:var(--mut);font-size:10px}
+.stat{display:grid;grid-template-columns:30px 26px 22px 1fr;gap:4px 6px;align-items:center}
+.stat b{font-weight:700}
+.plus{width:20px;height:18px;border:1px solid #8b9bb3;border-radius:3px;background:linear-gradient(180deg,#fff,#dde5ef);font-size:11px;line-height:15px}
+.plus[disabled]{opacity:.35}
+.pv{display:flex;gap:10px;align-items:flex-start}
+.pv canvas{background:linear-gradient(180deg,#eef2f7,#dfe6ef);border:1px solid #c4cfdd;border-radius:4px;image-rendering:pixelated}
+.opt{display:grid;grid-template-columns:52px 22px 1fr 22px;gap:4px;align-items:center;margin-bottom:4px;font-size:11px}
+.opt .v{text-align:center;padding:3px 0;border:1px solid #dbe2ec;border-radius:3px;background:#fafbfd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw{display:flex;flex-wrap:wrap;gap:3px;margin:2px 0 6px 58px}
+.sw button{width:18px;height:18px;border:1px solid #8b9bb3;border-radius:3px}
+.sw button[aria-pressed=true]{outline:2px solid #3a5f9a;outline-offset:1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.note{font-size:11px;color:var(--mut);line-height:1.5}
+/* 누구 */
+#who{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(40,50,70,.35)}
+#who[hidden]{display:none}
+#who .win{position:static}
+#toast{position:fixed;left:50%;top:calc(46px + var(--t));transform:translateX(-50%);z-index:70;padding:6px 14px;border-radius:14px;background:rgba(30,40,60,.82);color:#fff;font-size:12px;pointer-events:none;opacity:0;transition:opacity .2s}
+#toast.on{opacity:1}
+.face{width:46px;height:60px;object-fit:cover;object-position:50% 20%;border:1px solid #c4cfdd;border-radius:4px;background:#f6f1e7;flex:none}.face.sm{width:26px;height:30px;margin-right:2px}
+.chg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.chc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;border:1px solid #c4cfdd;border-radius:5px;background:#fafbfd}.chc img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 15%;border-radius:3px;background:#f6f1e7}.chc b{font-size:11px}.chc small{font-size:10px;color:var(--mut)}.chc[aria-pressed=true]{border-color:#3a5f9a;box-shadow:0 0 0 2px #9bb6e0;background:#eef4ff}
+.fl{display:grid;gap:2px;font-size:11px;color:var(--mut);margin-bottom:6px}.f{width:100%;height:28px;border:1px solid #9fb0c7;border-radius:4px;padding:0 6px;font:inherit;font-size:13px;color:var(--ink);background:#fff;-webkit-user-select:text;user-select:text}textarea.f{height:auto;padding:6px;font:12px/1.45 ui-monospace,monospace;resize:vertical;touch-action:pan-y}.note.ok{color:#2f8a3a}.note.no{color:#c4524c}
+.pals{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}.palb{display:flex;align-items:center;gap:6px;padding:4px 6px;border:1px solid #c4cfdd;border-radius:5px;background:#fafbfd;text-align:left}.palb i{flex:none;width:46px;height:18px;border-radius:3px;border:1px solid rgba(0,0,0,.25)}.palb[aria-pressed=true],.chc[aria-pressed=true]{border-color:#3a5f9a;background:#e4edfb}.palb small{font-size:11px}.fpv{width:100%;max-width:56px;aspect-ratio:1;image-rendering:auto}.chc canvas{max-width:100%}#pad{position:fixed;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(40,50,80,.25);pointer-events:none;z-index:5}#pad[hidden]{display:none}#knob{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.75);border:2px solid rgba(58,95,154,.7)}.lab{font-size:11px;color:var(--mut);margin:8px 0 3px}.chips{display:flex;flex-wrap:wrap;gap:3px}.chip{height:24px;padding:0 8px;border:1px solid #c4cfdd;border-radius:12px;background:#fafbfd;font-size:11px}.chip[aria-pressed=true]{border-color:#3a5f9a;background:#e4edfb;font-weight:700}.chip.pr{border-color:#4a6fa5;background:linear-gradient(180deg,#e9f1ff,#b7cdf0)}.sw2{display:flex;flex-wrap:wrap;gap:4px}.sw2 button{width:22px;height:22px;border:1px solid #8b9bb3;border-radius:4px}.sw2 button[aria-pressed=true]{outline:2px solid #3a5f9a;outline-offset:1px}.sw2 .org{width:auto;padding:0 6px;font-size:10px;background:#fff}.tabs2{display:flex;gap:2px;margin-top:8px;border-bottom:1px solid #c4cfdd}.tabs2 button{padding:4px 12px;border:1px solid #c4cfdd;border-bottom:0;border-radius:5px 5px 0 0;background:#eef2f7;font-size:12px}.tabs2 button[aria-selected=true]{background:#fff;font-weight:700}.lookb{padding-top:2px;min-height:170px}.chg.sm .chc img{aspect-ratio:1}.chg.sm .chc small{font-size:10px;color:var(--ink)}
+.hatg{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:4px}.hatb{display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px;border:1px solid #c4cfdd;border-radius:5px;background:#fafbfd;min-height:64px;justify-content:center}.hatb canvas{width:52px;height:39px;image-rendering:pixelated}.hatb small{font-size:10px}.hatb[aria-pressed=true]{border-color:#3a5f9a;background:#e4edfb}.sw2 button{width:26px;height:24px}
+#load{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:#cfc8bb;color:#5a5048;font-size:14px}
+@media (max-width:640px){#info{width:196px}#info .wb{padding:6px 8px}#info .lines{font-size:10px;gap:2px 5px}#menu{gap:2px;padding:4px 6px 6px}#menu .btn{font-size:10px;height:20px;padding:0 2px}#ex{display:none}#log{height:72px}#mini{width:100px}#mini canvas{width:98px;height:76px}}
+@media (max-height:500px){#log{height:54px}#chat{width:330px}#emo button{width:26px;height:22px}#info{width:190px}#info .wb{padding:5px 8px}#info .lines{gap:1px 5px;font-size:10px;margin-top:3px}#menu{gap:2px;padding:3px 6px 5px}#menu .btn{font-size:10px;height:19px;padding:0 2px}#ex{display:none}#mini{width:100px}#mini canvas{width:98px;height:76px}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="pad" hidden aria-hidden="true"><i id="knob"></i></div>
+<div id="load">마을을 그리는 중…</div>
+
+<div class="win" id="info">
+  <div class="wt" data-drag="info"><b>기본정보</b><button class="x" data-fold="info" aria-label="접기">–</button></div>
+  <div class="wb" id="infob">
+    <div class="row"><img id="iface" class="face sm" alt=""><span class="nm" id="iname"></span><span class="sp"></span><span class="tag" id="ijob"></span></div>
+    <div class="lines">
+      <b>HP</b><div class="bar hp"><i id="ihp"></i></div><span id="ihpt"></span>
+      <b>SP</b><div class="bar sp"><i id="isp"></i></div><span id="ispt"></span>
+      <b>Lv</b><div class="bar ex"><i id="iex"></i></div><span id="iext"></span>
+      <b>Job</b><div class="bar jb"><i id="ijb"></i></div><span id="ijbt"></span>
+    </div>
+    <div class="row" style="margin-top:6px;font-size:11px"><span>무게 <b id="iwt"></b></span><span class="sp"></span><span>코인 <b id="icoin"></b></span></div>
+    <div id="ex"></div>
+  </div>
+  <div id="menu">
+    <button class="btn" data-open="stat">스테이터스</button>
+    <button class="btn" data-open="inv">아이템</button>
+    <button class="btn" data-open="look">꾸미기</button>
+    <button class="btn" data-open="party">파티<em id="unread" hidden></em></button>
+    <button class="btn" data-open="ledger">장부</button>
+    <button class="btn" data-open="map">맵</button>
+    <button class="btn" data-open="help">안내</button>
+    <button class="btn" data-open="opt">옵션</button>
+  </div>
+</div>
+
+<div class="win" id="mini"><div class="wt" data-drag="mini"><b id="mname">성문 광장</b></div><canvas id="mcv" width="260" height="200"></canvas></div>
+
+<div class="win" id="chat">
+  <div class="tabs"><button data-tab="all" aria-selected="true">전체</button><button data-tab="note" aria-selected="false">쪽지</button><button data-tab="sys" aria-selected="false">알림</button><span class="sp" data-drag="chat"></span><button class="x" data-fold="chat" aria-label="접기" style="width:16px;height:16px;margin:2px 2px 0 0;border-radius:50%;border:1px solid #6e83a3;background:radial-gradient(circle at 40% 35%,#fff,#c7d3e4);font-size:10px;line-height:13px">–</button></div>
+  <div id="chatb">
+    <div id="log" aria-live="polite"></div>
+    <div id="emo"></div>
+    <form class="in" id="form"><input id="msg" maxlength="80" placeholder="말풍선 남기기 (상대가 나중에 들어와도 보여요)" autocomplete="off" enterkeyhint="send"><button class="btn pr" type="submit">보내기</button></form>
+  </div>
+</div>
+
+<div class="win" id="dlg" hidden role="dialog" aria-modal="false"><div class="wt" data-drag="dlg"><b id="dtitle"></b><button class="x" id="dx" aria-label="닫기">×</button></div><div class="wb" id="dbody"></div></div>
+
+<div id="who" hidden><div class="win" style="width:300px"><div class="wt"><b>캐릭터 선택</b></div><div class="wb">
+  <p class="note" style="margin-bottom:8px">이 기기에서 누가 할까요? 다음 화면에서 캐릭터를 골라요. 한 번 고르면 이 기기에서는 계속 그 사람으로 들어가요.</p>
+  <div class="grid2"><button class="btn pr" data-who="w" style="height:34px">혜린</button><button class="btn pr" data-who="h" style="height:34px">혀누</button></div>
+</div></div></div>
+<div id="toast"></div>
+
+<script src="spr.js"></script>
+<script src="world2.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

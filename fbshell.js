@@ -93,7 +93,7 @@
       const u = window.FBDB.user, fs = window.FBDB._fs, metaRef = window.FBDB._meta, kr = window.FBDB._keyRef;
       const m = (await metaRef.get()).data(), oldK = await deriveKey(oldP, unb64(m.salt)); let ok = false; try { ok = (await dec(oldK, m.check)) === CHECK; } catch (e) {} if (!ok) throw { msg: '지금 가계부 암호가 맞지 않습니다' };
       const salt = crypto.getRandomValues(new Uint8Array(16)), newK = await deriveKey(newP, salt), base = fs.collection('users').doc(u.uid);
-      for (const c of ['hh', 'mon', 'inbox']) { const q = await base.collection(c).get(); for (const d of q.docs) { const plain = await dec(oldK, d.data()); await d.ref.set(await enc(newK, plain)); } }
+      for (const c of ['hh', 'mon', 'inbox', 'roc', 'ron', 'rog']) { const q = await base.collection(c).get(); for (const d of q.docs) { const plain = await dec(oldK, d.data()); await d.ref.set(await enc(newK, plain)); } }
       await metaRef.set({ salt: b64(salt), iter: ITER, check: await enc(newK, CHECK) }); await keyPut(u.uid, newK); kr.k = newK;
     }
   };
