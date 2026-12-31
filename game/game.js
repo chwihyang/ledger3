@@ -80,24 +80,28 @@ const CATI=[[/외식|배달|간식|술/,'skew'],[/식|마트|장보|카페|커�
 const catIcon=n=>(CATI.find(([r])=>r.test(n))||[0,'coin'])[1];
 function ledgerView(){const L=SUM.live||{},A=SUM.assets||{},pays=SUM.pays||[],cats=(SUM.cats||[]).slice(0,6),debts=(SUM.debts||[]).filter(d=>d.max>0),m=+SUM.month.slice(5),day=+(SUM.at||'').slice(8)||'';
  const pct=(a,b)=>b>0?Math.round(a/b*100):0,g=(f,o)=>PG.svg(Object.assign({live:PG.cells(f)},o));
- const pr=x=>{const l=x.budget-x.used,f=x.budget>0?l/x.budget:0;return`<div class="lvpr"><div class="lvrh"><span>${esc(x.name.replace(/\s*결제\s*계좌$/,''))}</span>${f<=.3?`<em class="${l<0?'ov':'lo'}">${l<0?'초과':'LOW'}</em>`:''}<i></i><b class="${l<0?'neg':''}">${won(l)}</b></div>${g(f,{col:l<0?'pink':'lime'})}<div class="lvcf"><span>${won(x.used)} / ${won(x.budget)}</span><span>${l<0?'예산 초과':pct(l,x.budget)+'% 남음'}</span></div></div>`};
+ /* 칸은 돈 기준: 모든 카드가 같은 '한 칸 = U원'을 쓴다 (가장 큰 카드 예산이 한 줄 20칸에 들어가는 가장 작은 단위) */
+ const U=[10000,20000,30000,50000,100000,200000,300000,500000,1000000].find(u=>Math.max(0,...pays.map(x=>x.budget))<=u*20)||1000000;
+ const unitTxt=U>=10000?(U/10000)+'만 원':won(U)+'원';
+ const mg=(left,budget,col)=>{const cap=budget>0?Math.max(1,Math.round(budget/U)):0,lit=left<=0?0:left>=budget?cap:Math.min(cap,Math.max(1,Math.round(left/U)));let out='',c=cap,l=lit;do{out+=PG.svg({live:Math.min(20,l),cap:Math.min(20,c),col});c-=20;l-=20}while(c>0);return out};
+ const pr=x=>{const l=x.budget-x.used,f=x.budget>0?l/x.budget:0;return`<div class="lvpr"><div class="lvrh"><span>${esc(x.name.replace(/\s*결제\s*계좌$/,''))}</span>${f<=.3?`<em class="${l<0?'ov':'lo'}">${l<0?'초과':'LOW'}</em>`:''}<i></i><b class="${l<0?'neg':''}">${won(l)}</b></div>${mg(l,x.budget,l<0?'pink':'lime')}<div class="lvcf"><span>${won(x.used)} / ${won(x.budget)}</span><span>${l<0?'예산 초과':pct(l,x.budget)+'% 남음'}</span></div></div>`};
  const at=(A.bank||0)+(A.save||0)+(A.other||0),dt=(A.card||0)+(A.loan||0)+(A.borrow||0);
  const two=[['입출금 통장',A.bank,'카드값',A.card],['저축 · 청약',A.save,'대출',A.loan],['보증금 · 기타',A.other,'빌린 돈',A.borrow]].map(([a,av,d,dv])=>`<div class="a"><span>${a}</span><b>${man(av||0)}</b></div><div class="d"><span>${d}</span><b>${man(dv||0)}</b></div>`).join('');
  const dr=debts.map(d=>{const paid=Math.round((1-d.now/d.max)*100);return`<div class="lvdr"><span>${esc(d.name)}</span>${d.now>0?g(d.now/d.max,{col:'pink'}):g(0,{col:'pink'})}<b>${d.now>0?man(d.now):'다 갚음'}${paid>0&&d.now>0?` <i>-${paid}%</i>`:''}</b></div>`}).join('')||'<p class="lvmute">등록된 빚이 없어요.</p>';
  const el=$('lv');busy=true;
  el.innerHTML=`<div class="lvwrap">${SUM.sample?'<div class="lvex">예시 숫자 · 가계부와 연결하면 실제 숫자가 나와요</div>':''}
  <section class="lvchest"><div class="lvttl"><span>${m}월 예산</span></div><div class="lvin">
-  <div class="lvtop"><div class="lvslot">${PG.icon('coin',4)}<span>${pct(L.left,L.budget)}%</span></div><div class="lvhero"><small>이번 달 남은 예산${L.dLeft?' · '+L.dLeft+'일 남음':''}</small><b class="${L.left<0?'neg':''}">${won(L.left)}원</b><small>${won(L.spent)} / ${won(L.budget)}${L.dLeft?' · 오늘 쓸 수 있는 돈 '+won(L.perDay)+'원':''}</small>${g(L.budget>0?L.left/L.budget:0,{col:L.left<0?'pink':'lime'})}</div></div>
+  <div class="lvtop"><div class="lvslot">${PG.icon('coin',4)}<span>${pct(L.left,L.budget)}%</span></div><div class="lvhero"><small>이번 달 남은 예산${L.dLeft?' · '+L.dLeft+'일 남음':''}</small><b class="${L.left<0?'neg':''}">${won(L.left)}원</b><small>${won(L.spent)} / ${won(L.budget)}${L.dLeft?' · 오늘 쓸 수 있는 돈 '+won(L.perDay)+'원':''}</small>${pays.length?mg(L.left,L.budget,L.left<0?'pink':'lime'):g(L.budget>0?L.left/L.budget:0,{col:L.left<0?'pink':'lime'})}</div></div>
   ${pays.length?'<div class="lvcap">결제계좌별 남은 돈</div>'+pays.map(pr).join(''):''}
   <div class="lvcap">이번 달 쓴 곳</div>${cats.length?`<div class="lvcat">${cats.map(c=>`<div><span class="lvfs">${PG.icon(catIcon(c.name),2)}</span><span>${esc(c.name)}</span><b>${won(c.amt)}</b></div>`).join('')}</div>`:'<p class="lvmute">아직 쓴 기록이 없어요.</p>'}
-  <p class="lvnote">게이지 한 칸 = 예산의 5% · 울타리 최대 ${Math.round((SUM.fence??1)*100)}%</p></div></section>
+  <p class="lvnote">${pays.length?'게이지 한 칸 = '+unitTxt+' · 빈 칸은 쓴 돈':'게이지 한 칸 = 예산의 5%'} · 울타리 최대 ${Math.round((SUM.fence??1)*100)}%</p></div></section>
  <section class="lvpaper"><div class="lvph"><span>■ 가계 자산</span><b>${SUM.at?(+SUM.at.slice(5,7))+'월 '+day+'일 기준':m+'월 기준'}</b></div>
   <div><small>순자산</small><b class="lvnet${(A.net||0)<0?' neg':''}">${won(A.net||0)}원</b><small>자산 ${man(at)} − 빚 ${man(dt)}</small></div>
   <div class="lvab"><i class="a" style="flex:${Math.max(at,0)}"></i><i class="d" style="flex:${Math.max(dt,0)}"></i></div>
   <div class="lvtwo">${two}</div>
   <div class="lvsec">■ 빚 대장 · 갚을수록 칸이 줄어요</div><div class="lvdbox">${dr}</div>
   <div class="lvft"><span>가계부 숫자를 읽어 오기만 해요.</span><button type="button" class="lvgo" id="lvgo">장부 열기</button><button type="button" class="lvx" id="lvx">닫기</button></div></section></div>`;
- el.hidden=false;const close=()=>{el.hidden=true;el.innerHTML='';busy=false};$('lvx').onclick=close;el.onclick=e=>{if(e.target===el)close()};$('lvgo').onclick=()=>{close();openBook()};$('lvx').focus()}
+ el.hidden=false;const close=()=>{el.hidden=true;el.innerHTML='';busy=false};$('lvx').onclick=close;el.onclick=e=>{if(e.target===el)close()};$('lvgo').onclick=()=>{close();openBook()};$('lvx').focus({preventScroll:true})}
 function book(){ledgerView()}
 function openBook(){if(linked){tell({type:'fog:nav',tab:'rec'});return}toast('따로 연 게임이라 장부가 없어요. 가계부 앱의 게임모드에서 누르면 장부 화면으로 넘어갑니다.')}
 

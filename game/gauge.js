@@ -11,10 +11,10 @@ const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mix=(a,b,t)=>{const x=hx(a),y=hx(b);return'#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 function rr(g,x0,x1,y0,y1,cut,c){for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){if(Math.min(x-x0,x1-x)+Math.min(y-y0,y1-y)<cut)continue;g.set(x+','+y,c)}}
 const cache=new Map();
-function svg(o){const col=C[o.col]||o.col||C.lime,live=Math.max(0,Math.min(20,o.live|0)),dim=o.dim||0,ic=o.icon||'dol',k=[col,live,dim,ic].join('|');
+function svg(o){const col=C[o.col]||o.col||C.lime,live=Math.max(0,Math.min(20,o.live|0)),dim=o.dim||0,ic=o.icon||'dol',cap=o.cap==null?20:Math.max(0,Math.min(20,o.cap|0)),k=[col,live,dim,ic,cap].join('|');
  if(cache.has(k))return cache.get(k);
  const g=new Map();rr(g,6,101,1,14,3,INK);rr(g,7,100,2,13,2,WH);rr(g,9,98,4,11,1,INK);
- for(let i=0;i<20;i++){const on=i<live,base=on?(i<dim?mix(col,'#000000',.42):col):EMP;
+ for(let i=0;i<20;i++){if(i>=cap)continue;const on=i<live,base=on?(i<dim?mix(col,'#000000',.42):col):EMP;
   const sh=[mix(base,'#ffffff',on?.55:.12),mix(base,'#ffffff',on?.3:.06),base,base,mix(base,'#000000',.15),mix(base,'#000000',.3)],x=16+i*4;
   for(let r=0;r<6;r++){const off=r<3?1:0;for(let dx=0;dx<3;dx++)g.set((x+off+dx)+','+(5+r),sh[r])}}
  rr(g,0,13,0,15,2,INK);rr(g,1,12,1,14,1,WH);rr(g,3,10,3,12,0,INK);
