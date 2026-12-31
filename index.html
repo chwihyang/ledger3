@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 
 <title>우리집 가계부</title>
-<meta name="claude:search" content="부부 가계부. 대분류 예산을 1만 원 한 칸씩 항목별 파스텔 색 네모 칸으로 보여 주고, 기록하는 순간 쓴 만큼 칸이 회색으로 바뀝니다. 홈에서 1년 동안의 월별 수입, 대분류별 지출, 대출 원금, 저축, 누적 저축과 수입 대비 비율을 한 표와 그래프로 봅니다. 통장·카드·대출 잔액은 시작 잔액과 기록으로 자동 계산되고, 연말정산은 실제 기록(신용·체크·현금영수증·의료비·월세·청약)으로 예상합니다. 세이지 그레이 바탕에 가는 선, 각진 숫자 폰트, 바코드 같은 세로선 그래프와 테라코타 강조 블록을 쓴 미니멀 디자인입니다.">
+<meta name="claude:search" content="부부 가계부. 대분류 예산을 1만 원 한 칸씩 항목별 파스텔 색 네모 칸으로 보여 주고, 기록하는 순간 쓴 만큼 칸이 회색으로 바뀝니다. 홈에서 1년 동안의 월별 수입, 대분류별 지출, 대출 원금, 저축, 누적 저축과 수입 대비 비율을 한 표와 그래프로 봅니다. 통장·카드·대출 잔액은 시작 잔액과 기록으로 자동 계산되고, 연말정산은 실제 기록(신용·체크·현금영수증·의료비·월세·청약)으로 예상합니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch@5.0.8/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch@5.0.8/500.css">
@@ -228,154 +228,6 @@ nav.bottom{border-radius:16px}nav.bottom button{border-radius:12px}
 @media(min-width:900px){#sheet{border-radius:20px}}
 .ch b{font-weight:800}
 .kpi .l{letter-spacing:.01em}
-.txbig{padding:6px 0 10px}.txbig b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1}.txbig small{font-size:16px;margin-left:2px}.txeq{background:var(--panel);padding:10px 12px;margin-bottom:6px}.txeq>div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:14px}.txeq .eq{border-top:1px solid var(--line);margin-top:4px;padding-top:8px;font-weight:700}.txr{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.txe{font-size:13px;font-weight:700;white-space:nowrap;text-align:right}.txd{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.txd summary{cursor:pointer;font-weight:700;font-size:14px;padding:6px 0;list-style:none}.txd summary::before{content:'▸ ';color:var(--mute)}.txd[open] summary::before{content:'▾ '}
-.txr .grow{flex:1 1 auto}
-</style>
-<style id="th-retro" media="not all">
-aside{display:none}
-.wrap{display:block}
-:root{color-scheme:light dark;--bg:light-dark(#c2c5b2,#1b1e18);--bg2:light-dark(#b7bba6,#23271f);--ink:light-dark(#23271e,#d9dccb);--mute:light-dark(#7c8070,#8a8e7d);--dim:light-dark(#9a9e8c,#5f6356);--line:light-dark(rgba(35,39,30,.55),rgba(217,220,203,.4));--hair:light-dark(rgba(35,39,30,.18),rgba(217,220,203,.14));--card:var(--bg);--panel:var(--bg2);--track:light-dark(rgba(35,39,30,.12),rgba(217,220,203,.1));--dk:var(--ink);--dki:var(--bg);--red:#df7150;--redi:#f6e3d8;--fn:"Chakra Petch",Pretendard,sans-serif;--hat:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 5px)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-button,input,select{font:inherit;color:inherit}
-.num,.fn{font-family:var(--fn);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.dim{color:var(--dim)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-:focus-visible{outline:1.5px solid var(--ink);outline-offset:2px}
-.eb{font-family:var(--fn);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
-.mast{max-width:1180px;margin:0 auto;padding:22px 20px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:6px 16px}
-.mast .big{font-family:var(--fn);font-size:86px;font-weight:500;line-height:.8;letter-spacing:-.04em}
-.mast .mid{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
-.mast .mid .t{font-size:12.5px;color:var(--mute);margin-top:3px}
-.mast .mon{font-family:var(--fn);font-size:50px;font-weight:500;line-height:.8;letter-spacing:-.02em;text-align:right}
-.mast .yr{font-family:var(--fn);font-size:12px;text-align:right;color:var(--mute);margin-top:8px}
-.mast .ttl{grid-column:1/-1;font-size:38px;font-weight:600;letter-spacing:-.04em;line-height:1}
-.arr{display:flex;gap:6px;margin-top:10px;align-items:center}.arr button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font-size:14px;display:grid;place-items:center}
-.arr label{position:relative;font-family:var(--fn);font-size:13px;padding:0 6px;cursor:pointer;white-space:nowrap}
-.arr input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.rule{max-width:1180px;margin:12px auto 0;padding:0 20px}.rule div{height:1px;background:var(--line)}
-@media(min-width:900px){.mast{padding-top:32px}.mast .big{font-size:140px}.mast .mon{font-size:96px}.mast .ttl{font-size:56px}}
-main{max-width:1180px;margin:0 auto;padding:0 20px 130px;width:100%}
-nav.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;background:var(--ink);border-radius:999px;padding:5px;display:flex;gap:2px}
-nav.bottom button{border:0;background:none;color:color-mix(in srgb,var(--bg) 72%,transparent);border-radius:999px;padding:0 14px;height:42px;cursor:pointer;font-size:13px;font-weight:500;white-space:nowrap}
-nav.bottom button[aria-current=page]{background:var(--bg);color:var(--ink)}
-@media(max-width:380px){nav.bottom button{padding:0 10px;font-size:12px}}
-.st{font-family:var(--fn);font-size:10.5px;color:var(--mute);text-align:center;letter-spacing:.06em;text-transform:uppercase}
-.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:28px}
-.c{grid-column:span 12;padding:18px 0 20px;border-top:1px solid var(--line)}
-.g>.c:first-child,.g>.c.k3:nth-child(-n+2){border-top:0}
-.c.dark{background:var(--red);color:var(--redi);border:0;padding:20px;margin:0 -20px;grid-column:span 12}
-.c.dark .mute,.c.dark .l,.c.dark .s,.c.dark .eb,.c.dark .dim{color:color-mix(in srgb,var(--redi) 70%,transparent)}
-.c.soft{border:1px solid var(--hair);padding:12px 14px;border-radius:2px}
-.k3{grid-column:span 6}
-@media(min-width:900px){.k3{grid-column:span 3}.k4{grid-column:span 4}.k5{grid-column:span 5}.k6{grid-column:span 6}.k7{grid-column:span 7}.k8{grid-column:span 8}.g>.c.k6:nth-child(2){border-top:0}.c.dark{margin:0;border-radius:2px}}
-.ch{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.ch b{font-family:var(--fn);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}.ch .k{font-size:12px;color:var(--mute)}.ch .r{margin-left:auto}
-.kpi .l{font-family:var(--fn);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-.kpi .v{font-family:var(--fn);font-size:30px;font-weight:500;line-height:1;margin-top:10px;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kpi .v small{font-size:13px;margin-left:2px;letter-spacing:0}
-.kpi .s{font-size:12px;margin-top:8px;color:var(--mute)}
-@media(min-width:900px){.kpi .v{font-size:38px}}
-.mute{color:var(--mute)}.sm{font-size:12px}.red{color:var(--red)}
-.now{display:inline-block;background:var(--red);color:var(--redi);font-family:var(--fn);font-size:11px;font-weight:500;padding:1px 8px;letter-spacing:.04em}
-.dot{display:inline-block;width:8px;height:8px;background:var(--cc,var(--mute));margin-right:8px;flex:none}
-.trk{position:relative;height:6px;background:var(--track);overflow:hidden}
-.trk i{position:absolute;left:0;top:0;bottom:0;background:var(--cc,var(--ink))}
-.trk i.over{background:var(--red)}
-.pill{white-space:nowrap;flex:none;border:1px solid var(--line);background:none;border-radius:999px;padding:6px 13px;min-height:34px;cursor:pointer;font-size:12.5px;display:inline-flex;align-items:center}
-.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;margin-bottom:14px;max-width:100%;overflow-x:auto}
-.seg button{border:0;background:none;border-radius:999px;padding:6px 14px;min-height:34px;cursor:pointer;font-size:12.5px;white-space:nowrap;color:var(--mute)}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.rw{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--hair)}
-.rw:first-child{border-top:0}.rw .grow{flex:1}
-.grp{font-family:var(--fn);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:16px 0 4px;border-bottom:1px solid var(--line)}
-.btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:999px;padding:9px 18px;min-height:42px;cursor:pointer;font-weight:600}
-.btn.gh{background:none;color:var(--ink);border-color:var(--line)}
-.btn.sm{min-height:34px;padding:5px 13px;font-size:12px;font-weight:500}
-.lnk{border:0;background:none;color:var(--mute);cursor:pointer;padding:6px 0;font-size:12px;text-decoration:underline;text-underline-offset:3px}
-.f{width:100%;border:0;border-bottom:1px solid var(--line);background:none;border-radius:0;padding:8px 2px;font-size:16px;min-height:42px}
-.f:focus{outline:0;border-bottom-color:var(--ink);border-bottom-width:2px}
-select.f{appearance:auto}
-.f.amt{text-align:right;font-family:var(--fn)}
-.ck{width:22px;height:22px;border-radius:2px;border:1px solid var(--ink);background:none;display:grid;place-items:center;cursor:pointer;flex:none;padding:0;color:transparent;font-size:12px}
-.ck[aria-checked=true]{background:var(--ink);color:var(--bg)}
-.ckw{min-width:44px;min-height:44px;display:grid;place-items:center;margin:-10px}
-.note{font-size:12px;color:var(--mute);margin:12px 0 0}
-.warn{border-left:2px solid var(--red);padding:6px 10px;font-size:13px;margin:8px 0}
-.empty{color:var(--mute);padding:12px 0;font-size:13px}
-.lbl{font-family:var(--fn);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:block;margin:14px 0 2px}
-.tag{font-size:10px;border:1px solid var(--line);padding:0 5px;color:var(--mute);margin-left:5px;vertical-align:1px;white-space:nowrap}
-.dh{font-family:var(--fn);font-size:11px;letter-spacing:.08em;color:var(--mute);padding:18px 0 4px;border-bottom:1px solid var(--line)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:8px 4px;border-top:1px solid var(--hair);text-align:right;font-weight:400}
-th{color:var(--mute);font-family:var(--fn);font-size:11px;border-top:0;border-bottom:1px solid var(--line);font-weight:400;letter-spacing:.04em}td:first-child,th:first-child{text-align:left}
-td.num{font-size:13px}
-.ed{display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--hair)}
-.l2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 14px}
-.l3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px}
-.l4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
-@media(min-width:700px){.l4{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.x{border:0;background:none;color:var(--mute);cursor:pointer;min-width:44px;min-height:40px;font-size:12px}
-.fab{position:fixed;right:max(18px,calc(50% - 572px));bottom:calc(76px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;border:0;background:var(--red);color:var(--redi);font-size:26px;font-weight:300;line-height:1;cursor:pointer;z-index:5}
-@media(min-width:900px){.fab{bottom:18px}}
-.chipw{display:flex;flex-wrap:wrap;gap:6px}
-#sheetbg{position:fixed;inset:0;background:rgba(20,22,16,.45);z-index:9;display:none}
-#sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-radius:22px 22px 0 0;max-height:92vh;overflow:auto;display:none;padding:20px 20px calc(18px + env(safe-area-inset-bottom))}
-#sheet .in{max-width:560px;margin:0 auto}
-@media(min-width:900px){#sheet{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:580px;border-radius:6px}}
-.amtbig{font-family:var(--fn);font-size:46px;font-weight:500;letter-spacing:-.03em;border:0;border-bottom:1px solid var(--ink);background:none;width:100%;padding:2px 0;text-align:right;border-radius:0}
-.amtbig:focus{outline:0;border-bottom-width:2px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:13px;z-index:20;display:none}
-/* hero */
-.hero .l{font-family:var(--fn);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-.hero .bigamt{font-family:var(--fn);font-size:54px;font-weight:500;letter-spacing:-.04em;line-height:1;margin:8px 0 22px}
-@media(min-width:900px){.hero .bigamt{font-size:88px}}
-.hrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
-.hrow .lab{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:4px;font-family:var(--fn);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-.hrow .lab .num{font-size:24px;letter-spacing:-.02em;text-transform:none}
-@media(min-width:900px){.hrow .lab .num{font-size:30px}}
-.bc{background:repeating-linear-gradient(90deg,var(--bc,var(--ink)) 0 1px,transparent 1px 7px);opacity:.75}
-/* grids */
-.kg{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:2px;margin:14px 0 8px}
-.kg i{aspect-ratio:1;background:var(--cc)}
-.kg i.u{background:none;box-shadow:inset 0 0 0 1px var(--hair)}
-.kg i.p{background:repeating-linear-gradient(90deg,var(--cc) 0 1.5px,transparent 1.5px 3.5px)}
-.gh2{display:flex;align-items:flex-end;gap:10px}
-.gh2 .nm{flex:1;display:flex;align-items:center;font-size:14px;font-weight:600}
-.gh2 .left{font-family:var(--fn);font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1}
-.gh2 .pct{font-family:var(--fn);font-size:13px;color:var(--mute);margin-left:8px}
-@media(min-width:900px){.gh2 .left{font-size:36px}}
-.gb{display:flex;font-size:12px;color:var(--mute);font-family:var(--fn)}.gb span:last-child{margin-left:auto}
-.mini{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--hair)}.mini:first-of-type{border-top:0}
-.mini .trk{flex:1}
-/* home */
-.flow{display:flex;gap:2px;height:64px;margin:6px 0 14px}
-.flow div{display:flex;align-items:flex-end;padding:0 0 6px 6px;font-size:11px;white-space:nowrap;overflow:hidden;color:#f3f2ea;min-width:3px}
-.flow div.hat{background:var(--hat);color:var(--ink);opacity:.7}
-.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mute)}
-.lg span{display:inline-flex;align-items:center}.lg b{color:var(--ink);font-weight:500;margin-left:6px;font-family:var(--fn)}
-.yt{overflow-x:auto;margin:0}
-.yt table{min-width:880px;font-size:12px}
-.yt td,.yt th{padding:7px 6px;white-space:nowrap}
-.yt td:first-child,.yt th:first-child{position:sticky;left:0;background:var(--bg);z-index:1;min-width:100px}
-.yt tr.sec td{font-weight:600;font-size:13px}.yt tr.sub td{color:var(--mute)}
-.yt tr.tot td{font-weight:600;border-top:1px solid var(--line)}
-.yt tr.sv td{font-weight:600}
-.yt td.cur,.yt th.cur{background:var(--bg2)}
-svg.yc text{font:400 10.5px "Chakra Petch",sans-serif;fill:var(--mute)}
-.sw{width:26px;height:26px;border:1px solid transparent;cursor:pointer;padding:0}
-.sw[aria-pressed=true]{outline:1.5px solid var(--ink);outline-offset:2px}.kg i.pl{background:none;box-shadow:inset 0 0 0 1px var(--ink)}
-.tag.plan{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-
-/* added 2026-12-30 */
-.b3{color:var(--dim)}
-.tip{display:inline-block;font-size:10.5px;font-weight:400;color:var(--mute);margin-left:4px}
-.ord{display:inline-flex;gap:2px}.ord .x{min-width:30px;padding:0 6px}
-.pb{padding:10px 0;border-bottom:1px solid var(--line)}.pb:last-child{border-bottom:0}
-.pbh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.pbt{height:6px;border:1px solid var(--ink);margin-top:6px;position:relative;overflow:hidden}.pbt i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
-.cbtop{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:2px 0 4px}.cbbig{font-size:34px;margin-right:8px}.cbr{margin-top:14px;cursor:pointer}.cbh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.cbg{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}.cbg i{display:block;aspect-ratio:1}.cbg i.em{background:transparent;box-shadow:inset 0 0 0 1px var(--dim)}.cbg i.ov{background:repeating-linear-gradient(135deg,var(--ink) 0 1.5px,transparent 1.5px 4px)}
 .txbig{padding:6px 0 10px}.txbig b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1}.txbig small{font-size:16px;margin-left:2px}.txeq{background:var(--panel);padding:10px 12px;margin-bottom:6px}.txeq>div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:14px}.txeq .eq{border-top:1px solid var(--line);margin-top:4px;padding-top:8px;font-weight:700}.txr{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.txe{font-size:13px;font-weight:700;white-space:nowrap;text-align:right}.txd{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.txd summary{cursor:pointer;font-weight:700;font-size:14px;padding:6px 0;list-style:none}.txd summary::before{content:'▸ ';color:var(--mute)}.txd[open] summary::before{content:'▾ '}
 .txr .grow{flex:1 1 auto}
 </style>
@@ -691,6 +543,26 @@ function payUse(S, payId, m) {
   return s;
 }
 function cyclePeriod(c, m) { c = Math.floor(N(c)); if (c <= 1) return [m + '-01', m + '-' + pad(daysIn(m))]; const pm = addM(m, -1); return [pm + '-' + pad(Math.min(c, daysIn(pm))), m + '-' + pad(Math.min(c - 1, daysIn(m)))]; }
+/* 게임모드 요약: 장부를 읽기만 하고, 숫자 몇 개만 만들어 게임에 넘긴다 */
+function gameSummary(S, today) {
+  const m = today.slice(0, 7), T = {}, upTo = a => (a || []).filter(x => !x.d || x.d <= today);
+  for (const k in S.months) if (k < m) T[k] = S.months[k];
+  if (S.months[m]) { const o = S.months[m]; T[m] = Object.assign({}, o, { out: upTo(o.out), inc: upTo(o.inc), mv: upTo(o.mv) }); }
+  const b = balances(Object.assign({}, S, { months: T }));
+  const debts = S.accts.filter(a => LOANT.includes(a.type) && !a.off).map(a => ({ id: a.id, name: a.name, now: Math.max(0, Math.round(N(b[a.id]))), max: Math.max(N(a.start), Math.round(N(b[a.id]))) })).filter(d => d.max > 0);
+  const debtTotal = debts.reduce((t, d) => t + d.now, 0);
+  const cb = catBoard(S, m), dAll = new Date(+m.slice(0, 4), +m.slice(5), 0).getDate(), dLeft = Math.max(1, dAll - +today.slice(8) + 1);
+  const fixed = cb.items.reduce((t, o) => t + o.recs.filter(r => r.init || r.n > 1).reduce((u, r) => u + N(r.amt), 0), 0), base = cb.total - fixed;
+  let fence = 1;
+  if (cb.total > 0) { if (cb.left < 0) fence = .1; else if (base > 0) { const mg = cb.left / base * 100 - dLeft / dAll * 100; fence = mg >= 0 ? 1 : mg >= -20 ? .7 : .4; } }
+  const save = S.accts.filter(a => a.type === 'save' && !a.off).reduce((t, a) => t + Math.max(0, N(b[a.id])), 0);
+  const sumT = f => S.accts.filter(a => !a.off && f(a.type)).reduce((t, a) => t + N(b[a.id]), 0);
+  const assets = { bank: sumT(t => t === 'bank'), save: sumT(t => t === 'save'), other: sumT(t => !['bank', 'save', 'card'].includes(t) && !LOANT.includes(t)), card: sumT(t => t === 'card'), loan: sumT(t => t === 'loan'), borrow: sumT(t => LOANT.includes(t) && t !== 'loan') };
+  assets.net = assets.bank + assets.save + assets.other - assets.card - assets.loan - assets.borrow;
+  const pays = cb.groups.filter(g => g.budget > 0).map(g => ({ name: g.name, budget: g.budget, used: g.used }));
+  const cats = cb.items.map(o => ({ name: (S.cats.out.find(c => c.id === o.cat) || {}).name || '기타', amt: o.amt })).filter(c => c.amt > 0).sort((x, y) => y.amt - x.amt);
+  return { month: m, at: today, live: { budget: cb.total, spent: cb.spent, left: cb.left, fixed, perDay: Math.max(0, Math.floor(cb.left / dLeft / 10) * 10), dLeft, dAll }, fence, debts, debtTotal, debtMobs: Math.ceil(debtTotal / 1e6), save, income: 0, pays, cats, assets };
+}
 /*LOGIC_END*/
 </script>
 <script>
@@ -729,6 +601,31 @@ const PK = [['credit', '신용카드'], ['check', '체크카드'], ['cash', '현
 function toast(t, act) { const el = $('toast'); el.innerHTML = esc(t) + (act ? ` <button data-a="toastact" style="margin-left:10px;border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer">${esc(act.label)}</button>` : ''); toast.fn = act ? act.fn : null; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { el.style.display = 'none'; toast.fn = null; }, act ? 7000 : 2200); }
 const role = () => { try { return localStorage.getItem('ledger4_role') || 'main'; } catch (e) { return 'main'; } };
 const setRole = v => { try { localStorage.setItem('ledger4_role', v); } catch (e) {} };
+/* 게임모드(안개마을): 이 기기에서만 켜고 끈다. 게임에는 요약 숫자만 보내고, 게임이 보낼 수 있는 말은 '장부 열기'와 '준비됨' 두 가지뿐이다 */
+const gmode = () => { try { return localStorage.getItem('ledger4_mode') === 'game'; } catch (e) { return false; } };
+const setGmode = v => { try { localStorage.setItem('ledger4_mode', v ? 'game' : 'book'); } catch (e) {} };
+let fogF = null, fogReady = false, fogT = 0;
+function fogOpen() {
+  if (!fogF) {
+    const st = document.createElement('style'); st.textContent = '#fog{position:fixed;inset:0;z-index:900;background:#0d0f0e}#fog[hidden]{display:none}#fog iframe{width:100%;height:100%;border:0;display:block}#fog .fogx[hidden]{display:none}#fog .fogx{position:absolute;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:2;font:600 13px/1 system-ui,sans-serif;color:#e9e4d6;background:rgba(20,22,21,.82);border:1px solid rgba(233,228,214,.35);border-radius:10px;padding:9px 12px}body.fogon{overflow:hidden}';
+    document.head.appendChild(st);
+    const d = document.createElement('div'); d.id = 'fog';
+    d.innerHTML = '<iframe src="game/index.html" title="안개마을"></iframe><button class="fogx" data-a="fogclose" hidden>‹ 가계부</button>';
+    document.body.appendChild(d); fogF = d.querySelector('iframe'); setTimeout(() => { if (!fogReady) d.querySelector('.fogx').hidden = false; }, 12000);
+  }
+  $('fog').hidden = false; document.body.classList.add('fogon'); fogSend();
+}
+function fogClose() { if ($('fog')) $('fog').hidden = true; document.body.classList.remove('fogon'); }
+const fogOn = () => !!(fogF && !$('fog').hidden);
+function fogSend() {
+  if (!fogF || !fogReady || !S) return; clearTimeout(fogT);
+  fogT = setTimeout(() => { try { fogF.contentWindow.postMessage({ type: 'fog:sum', sum: gameSummary(S, todayStr) }, /^https?:/.test(location.origin) ? location.origin : '*'); } catch (e) {} }, 60);
+}
+addEventListener('message', e => {
+  if (!fogF || e.source !== fogF.contentWindow || !e.data || typeof e.data.type !== 'string') return;
+  if (e.data.type === 'fog:ready') { fogReady = true; $('fog').querySelector('.fogx').hidden = true; fogSend(); return; }
+  if (e.data.type === 'fog:nav') { fogClose(); tab = e.data.tab === 'rec' ? 'rec' : 'home'; render(); }
+});
 const IBK = 'ledger4_inbox';
 function loadInboxLocal() { try { inbox = JSON.parse(localStorage.getItem(IBK) || '[]'); } catch (e) { inbox = []; } }
 function saveInboxLocal() { try { localStorage.setItem(IBK, JSON.stringify(inbox)); } catch (e) {} }
@@ -743,13 +640,13 @@ const CH = (en, ko, r) => `<div class="ch"><b>${en}</b><span class="k">${ko}</sp
 
 const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 const big = v => { const t = won(v), i = t.lastIndexOf(','); return i < 0 ? t : t.slice(0, i) + `<span class="b3">${t.slice(i)}</span>`; };
-const THEMES = { modern: { pal: MODPAL, prin: 'repeating-linear-gradient(135deg,#5d636c 0 1.5px,#fff 1.5px 4px)', save: '#5d636c' }, retro: { pal: PALETTE, prin: '#8d9180', save: 'var(--red)' } };
-const TH = () => THEMES[S && S.theme === 'retro' ? 'retro' : 'modern'];
+const THEMES = { modern: { pal: MODPAL, prin: 'repeating-linear-gradient(135deg,#5d636c 0 1.5px,#fff 1.5px 4px)', save: '#5d636c' } };
+const TH = () => THEMES.modern;
 const colOf = c => { if (c && c.hex) return c.hex; const p = TH().pal; return p[((c && c.ci) || 0) % p.length]; };
 const daysLeft = m => { if (m < curM) return 0; if (m === curM) return daysIn(curM) - today.getDate() + 1; if (m === addM(curM, 1)) return daysIn(curM) - today.getDate() + 1 + daysIn(m); return 0; };
 const ccOf = id => colOf(catOf(S, 'out', id));
-const isRetro = () => S && S.theme === 'retro';
-function applyTheme() { const r = isRetro(); $('th-retro').media = r ? 'all' : 'not all'; $('th-modern').media = r ? 'not all' : 'all'; $('mast').className = r ? 'mast' : 'mh'; }
+const isRetro = () => false; /* 레트로 디자인은 v16에서 뺐다 */
+function applyTheme() { $('mast').className = 'mh'; }
 const EN = { home: 'Overview', rec: 'Record', bud: 'Budget', tax: 'Tax', set: 'Settings' };
 const IC = {
   home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -780,7 +677,7 @@ async function boot() {
   } else { S = readLocal() || defaultState(); mode = 'local'; loadOK = true; loadInboxLocal(); try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {} }
   migrate(S); if (!S.created) S.created = todayStr;
   selM = clampM(bookM); taxY = String(Math.max(2027, Math.min(2029, +selM.slice(0, 4))));
-  setStatus(mode === 'db' ? (window.FBDB ? '암호화 동기화됨' : '계정에 저장됨') : '이 기기에만 저장'); render();
+  setStatus(mode === 'db' ? (window.FBDB ? '암호화 동기화됨' : '계정에 저장됨') : '이 기기에만 저장'); render(); if (gmode()) fogOpen();
 }
 function liveSync() {
   const quiet = () => dirty.size || editRec || saveT && Date.now() - (touch.at || 0) < 1500;
@@ -851,8 +748,8 @@ function groupRow(g, showDate) {
 
 /* ---------- render ---------- */
 function navHTML() {
-  $('side').innerHTML = `<div class="logo"><i>₩</i>우리집 가계부</div><div class="sec">MENU</div>` + TABS.map(([k, n]) => `<button data-a="tab" data-v="${k}" aria-current="${tab === k ? 'page' : 'false'}">${ico(k)}<span>${n}</span></button>`).join('') + `<div class="foot">${mode === 'db' ? 'Claude 계정에 저장' : '이 기기에만 저장'}</div>`;
-  $('bnav').innerHTML = TABS.map(([k, n]) => `<button data-a="tab" data-v="${k}" aria-current="${tab === k ? 'page' : 'false'}">${n}</button>`).join('');
+  $('side').innerHTML = `<div class="logo"><i>₩</i>우리집 가계부</div><div class="sec">MENU</div>` + TABS.map(([k, n]) => `<button data-a="tab" data-v="${k}" aria-current="${tab === k ? 'page' : 'false'}">${ico(k)}<span>${n}</span></button>`).join('') + (gmode() ? `<button data-a="fog">${ico('home')}<span>안개마을</span></button>` : '') + `<div class="foot">${mode === 'db' ? 'Claude 계정에 저장' : '이 기기에만 저장'}</div>`;
+  $('bnav').innerHTML = TABS.map(([k, n]) => `<button data-a="tab" data-v="${k}" aria-current="${tab === k ? 'page' : 'false'}">${n}</button>`).join('') + (gmode() ? `<button data-a="fog">마을</button>` : '');
 }
 function topHTML() {
   applyTheme();
@@ -871,45 +768,11 @@ function render() {
   const fab = document.querySelector('.fab'); if (fab) fab.remove();
   if (['home', 'rec'].includes(tab)) document.body.insertAdjacentHTML('beforeend', `<button class="fab" data-a="add" aria-label="기록 추가">+</button>`);
   if (tab === 'home') drawYear();
+  if (fogOn()) fogSend();
 }
 
 /* ---------- HOME ---------- */
-function vHome() { return isRetro() ? vHomeRetro() : vHomeModern(); }
-function vHomeRetro() {
-  const m = selM, Y = m.slice(0, 4), yf = yearFlow(S, Y, ix()), f = yf.find(x => x.m === m) || monthFlow(S, m, ix()), b = balances(S), nw = netWorth(S, b);
-  const pc = v => f.incT ? Math.round(v / f.incT * 100) + '%' : '';
-  const segs = [...S.cats.out.map(c => ({ n: c.name, v: f.cat[c.id] || 0, col: colOf(c) })), { n: '대출 원금', v: f.prin, col: TH().prin }, { n: '저축', v: f.save, col: TH().save }, { n: '남은 돈', v: Math.max(0, f.rest), col: '', cls: 'hat' }].filter(s => s.v > 0);
-  const tot = Math.max(f.incT, segs.reduce((a, s) => a + s.v, 0), 1);
-  const flow = segs.length ? `<div class="flow">${segs.map(s => `<div class="${s.cls || ''}" style="flex:${s.v};${s.col ? 'background:' + s.col : ''}" title="${esc(s.n)} ${won(s.v)}">${s.v / tot > .1 ? esc(s.n) : ''}</div>`).join('')}</div><div class="lg">${segs.map(s => `<span><span class="dot" style="${s.cls === 'hat' ? 'background:var(--hat);background-color:var(--panel)' : '--cc:' + s.col}"></span>${esc(s.n)}<b class="num">${f.incT ? pc(s.v) : manU(s.v)}</b><span class="num" style="margin-left:4px">${f.incT ? manU(s.v) : ''}</span></span>`).join('')}</div>` : '<div class="empty">이 달 기록이 아직 없습니다.</div>';
-  const ys0 = 0;
-  const ys = yf.reduce((o, x) => { o.inc += x.incT; o.sp += x.spend; o.sv += x.save; o.pr += x.prin; return o; }, { inc: 0, sp: 0, sv: 0, pr: 0 });
-  const bT = S.cats.out.reduce((a, c) => a + budgetOf(S, c.id, m), 0), sT = S.cats.out.reduce((a, c) => a + (budgetOf(S, c.id, m) ? spentOf(c.id, m) : 0), 0), lT = bT - sT, r = bT ? Math.max(0, Math.min(1, lT / bT)) : 0;
-  const overs = S.cats.out.filter(c => budgetOf(S, c.id, m) && spentOf(c.id, m) > budgetOf(S, c.id, m));
-  const H = 190, topL = Math.max(44, 30 + H * (1 - r) - 30);
-  let h = `<div class="g">
-  <div class="c hero k7"><div class="l">Available ${MON[+m.slice(5) - 1]} budget · ${mShort(m)} 남은 예산</div><div class="bigamt">${lT < 0 ? '−' + big(-lT) : big(lT)}</div>
-   <div style="position:relative;height:${H + 30}px">
-    <div class="hrow" style="position:absolute;left:0;right:0;top:0;display:block"><div class="lab"><span>Budget</span><span class="num">${big(bT)}</span></div></div>
-    <div class="bc" style="position:absolute;right:0;width:40%;top:40px;bottom:0"></div>
-    <div class="hrow" style="position:absolute;left:0;width:56%;top:${topL}px;display:block"><div class="lab"><span>${lT < 0 ? 'Over' : 'Left'}</span><span class="num">${big(Math.abs(lT))}</span></div></div>
-    <div class="bc" style="position:absolute;left:22%;width:34%;top:${topL + 40}px;bottom:0;opacity:.45"></div>
-   </div></div>
-  <div class="c k5" style="border-top:0"><div class="kpi rw" style="display:block;border:0;padding-top:0"><div class="l">Income · ${mShort(m)} 수입</div><div class="v num">${big(f.incT)}</div><div class="s">${Y}년 누적 ${manU(ys.inc)}</div></div>
-   <div class="kpi rw" style="display:block"><div class="l">Spending · 지출</div><div class="v num">${big(f.spend)}</div><div class="s num">수입의 ${pc(f.spend) || '-'} · 대출 원금 ${manU(f.prin)}</div></div>
-   <div class="kpi rw" style="display:block"><div class="l">Net worth · 순자산</div><div class="v num">${nw.net < 0 ? '−' + big(-nw.net) : big(nw.net)}</div><div class="s num">자산 ${manU(nw.asset)} · 부채 ${manU(nw.debt)}</div></div></div>
-  <div class="c dark"><div style="display:flex;align-items:center;gap:10px"><span class="eb" style="display:inline-flex;align-items:center;gap:8px;color:var(--redi)">${overs.length ? '<span style="border:1px solid currentColor;width:16px;height:16px;display:inline-grid;place-items:center;font-size:11px">!</span>Budget overrun · ' + overs.map(c => esc(c.name) + ' ' + manU(spentOf(c.id, m) - budgetOf(S, c.id, m))).join(', ') + ' 초과' : 'On track · 예산 안에서 쓰는 중'}</span></div>
-   <div style="display:grid;grid-template-columns:minmax(0,1fr) 40%;align-items:end;gap:16px;margin-top:26px"><div><div class="num" style="font-size:44px;font-weight:500;letter-spacing:-.03em;line-height:1">${big(f.save)}</div><div class="eb" style="margin-top:8px;color:var(--redi)">Saving · ${mShort(m)} 저축 · 누적 ${manU(f.cum != null ? f.cum : 0)}</div></div><div class="bc" style="--bc:var(--redi);height:64px"></div></div></div>
-  <div class="c">${CH('Flow', mShort(m) + ' 돈이 흘러간 곳', `<span class="sm mute num">수입 ${won(f.incT)}원 기준</span>`)}${flow}</div>
-  <div class="c">${CH('Year', Y + '년 한눈에', `<div class="seg" style="margin:0"><button data-a="hm" data-v="amt" aria-pressed="${homeMode === 'amt'}">금액</button><button data-a="hm" data-v="pct" aria-pressed="${homeMode === 'pct'}">비율 %</button></div>`)}
-   <svg id="yc" class="yc" width="100%" height="210" role="img" aria-label="${Y}년 월별 수입, 지출, 대출 원금, 저축 막대그래프"></svg>
-   <div class="lg" style="margin:4px 0 14px">${S.cats.out.map(c => `<span><span class="dot" style="--cc:${colOf(c)}"></span>${esc(c.name)}</span>`).join('')}<span><span class="dot" style="--cc:#8d9180"></span>대출 원금</span><span><span class="dot" style="--cc:${TH().save}"></span>저축</span><span><span style="display:inline-block;width:14px;height:1.5px;background:var(--ink);margin-right:7px"></span>수입</span></div>
-   ${yearTable(Y, yf)}</div>
-  <div class="c k6">${CH('Assets', '자산', `<b class="num">${won(nw.asset)}</b>`)}${acctList(['bank', 'save', 'other'], b)}</div>
-  <div class="c k6">${CH('Debts', '부채', `<b class="num">${won(nw.debt)}</b>`)}${acctList(['card', 'loan', 'borrow'], b)}${instList()}</div>
-  </div>`;
-  return h;
-}
-
+function vHome() { return vHomeModern(); }
 const ICS = { inc: '<path d="M12 19V5M5 12l7-7 7 7"/>', out: '<path d="M12 5v14M5 12l7 7 7-7"/>', nw: '<path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/>' };
 const ic2 = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICS[k]}</svg>`;
 function vHomeModern() {
@@ -1335,12 +1198,12 @@ function vTax() {
 }
 
 /* ---------- SETTINGS ---------- */
-const APPV = 'v13 · 2026-12-30';
+const APPV = 'v16 · 2026-12-31';
 const WHO = [['h', '혀누'], ['w', '혜린']], WHOJ = [...WHO, ['j', '공용']];
 const ordB = (list, i) => `<span class="ord"><button class="x" data-a="ord" data-v="${list}|${i}|-1" aria-label="위로">↑</button><button class="x" data-a="ord" data-v="${list}|${i}|1" aria-label="아래로">↓</button></span>`;
 const offB = (path, on) => `<button class="btn sm gh" data-a="offtog" data-v="${path}" aria-pressed="${!!on}">${on ? '사용 안 함 · 켜기' : '사용 안 함'}</button>`;
 function vSet() {
-  const seg = `<div class="seg">${[['cat', '카테고리'], ['rec', '고정비'], ['acct', '자산 · 부채'], ['pay', '결제수단'], ['bk', '백업 · 디자인']].map(([k, n]) => `<button data-a="ssub" data-v="${k}" aria-pressed="${setSub === k}">${n}</button>`).join('')}</div>`;
+  const seg = `<div class="seg">${[['cat', '카테고리'], ['rec', '고정비'], ['acct', '자산 · 부채'], ['pay', '결제수단'], ['bk', '백업 · 화면']].map(([k, n]) => `<button data-a="ssub" data-v="${k}" aria-pressed="${setSub === k}">${n}</button>`).join('')}</div>`;
   return seg + ({ cat: setCats, rec: setRecur, acct: setAccts, pay: setPays, bk: setBk }[setSub])();
 }
 function setCats() {
@@ -1395,7 +1258,7 @@ function setPays() {
   return h + `<button class="btn sm gh" data-a="padd" style="margin-top:8px">+ 결제수단 추가</button></div>`;
 }
 function setBk() {
-  return `${mode === 'local' || window.FBDB ? `<div class="c" style="margin-bottom:14px">${CH('Device', '이 기기')}<div class="seg" style="margin:0"><button data-a="role" data-v="main" aria-pressed="${role() !== 'view'}">기록하는 기기</button><button data-a="role" data-v="view" aria-pressed="${role() === 'view'}">보기 전용</button></div><div class="note">${mode === 'local' ? "기록은 이 기기 안에만 저장됩니다. 아이패드는 '기록하는 기기', 폰은 '보기 전용'으로 두세요. 폰에서 백업 파일을 불러오면 폰의 기록이 그 파일 내용으로 통째로 바뀝니다." : "이 설정은 이 기기에만 적용됩니다. '보기 전용'으로 두면 이 기기에서는 기록을 고치거나 지울 수 없습니다. 실수 방지용입니다."}${S.importedAt ? ' · 지금 보는 기록: ' + esc(S.importedAt) + ' 백업' : ''}</div></div>` : ''}${window.FBDB && window.FBDB.user ? `<div class="c" style="margin-bottom:14px">${CH('Account', '동기화 계정')}<div class="rw"><span class="grow">${esc(window.FBDB.user.email || '')}<div class="sm mute">같은 이메일과 같은 가계부 암호로 연 기기끼리 기록이 자동으로 맞춰집니다. 기록은 가계부 암호로 잠근 뒤 저장되어, 서버에는 알아볼 수 없는 글자만 있습니다.</div></span><button class="btn sm gh" data-a="fbout">로그아웃</button></div><div class="rw"><span class="grow">가계부 암호 바꾸기<div class="sm mute">모든 기록을 새 암호로 다시 잠급니다. 다른 기기에서는 새 암호를 한 번 넣어야 합니다.</div></span><button class="btn sm gh" data-a="kchg">바꾸기</button></div></div>` : ''}<div class="c" style="margin-bottom:14px">${CH('Import', '카드 내역 붙여넣기')}<div class="note" style="margin:0 0 8px">채팅에서 Claude가 캡처를 읽어 만들어 준 내용을 그대로 붙여넣으면 기록 화면의 검토함에 들어갑니다.</div><textarea id="ibpaste" class="f" rows="4" style="font:12px monospace" placeholder='{"title":"현대카드 1월","items":[...]}'></textarea><button class="btn sm" data-a="ibpaste" style="margin-top:8px">검토함에 넣기</button></div><div class="c" style="margin-bottom:14px">${CH('Design', '디자인')}<div class="seg" style="margin:0"><button data-a="theme" data-v="modern" aria-pressed="${!isRetro()}">모던</button><button data-a="theme" data-v="retro" aria-pressed="${isRetro()}">레트로</button></div><div class="note">모던은 흰 카드 대시보드, 레트로는 세이지 그레이와 선 디자인입니다. 폰·아이패드 모두 같이 바뀝니다.</div></div><div class="c"><div class="note" style="margin:0 0 8px">저장 위치: ${mode === 'local' ? '이 기기 안 (인터넷에 올라가지 않음)' : mode === 'db' ? (window.FBDB ? '동기화 계정 (같은 이메일로 로그인한 기기끼리 같은 기록)' : 'Claude 계정 (폰·아이패드 어디서 열어도 같은 기록)') : '이 기기 브라우저'}${S.lastBackup ? ' · 마지막 백업 ' + esc(S.lastBackup) : ''}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-a="bkjson">백업 파일 저장</button><button class="btn sm gh" data-a="csv">전체 CSV</button><label class="btn sm gh" style="display:inline-grid;place-items:center">백업 불러오기<input type="file" accept=".json,application/json" id="bkfile" style="display:none"></label></div><button class="lnk" data-a="reset" style="margin-top:12px">모든 기록 지우고 처음으로</button></div><div class="sm mute" style="margin-top:10px">앱 버전 ${APPV}</div>`;
+  return `${mode === 'local' || window.FBDB ? `<div class="c" style="margin-bottom:14px">${CH('Device', '이 기기')}<div class="seg" style="margin:0"><button data-a="role" data-v="main" aria-pressed="${role() !== 'view'}">기록하는 기기</button><button data-a="role" data-v="view" aria-pressed="${role() === 'view'}">보기 전용</button></div><div style="margin-top:12px"><div class="note" style="margin:0 0 6px">이 기기 화면</div><div class="seg" style="margin:0"><button data-a="gmode" data-v="0" aria-pressed="${!gmode()}">가계부만</button><button data-a="gmode" data-v="1" aria-pressed="${gmode()}">게임모드 (안개마을)</button></div></div><div class="note">${mode === 'local' ? "기록은 이 기기 안에만 저장됩니다. 아이패드는 '기록하는 기기', 폰은 '보기 전용'으로 두세요. 폰에서 백업 파일을 불러오면 폰의 기록이 그 파일 내용으로 통째로 바뀝니다." : "이 설정은 이 기기에만 적용됩니다. '보기 전용'으로 두면 이 기기에서는 기록을 고치거나 지울 수 없습니다. 실수 방지용입니다."}${S.importedAt ? ' · 지금 보는 기록: ' + esc(S.importedAt) + ' 백업' : ''}</div></div>` : ''}${window.FBDB && window.FBDB.user ? `<div class="c" style="margin-bottom:14px">${CH('Account', '동기화 계정')}<div class="rw"><span class="grow">${esc(window.FBDB.user.email || '')}<div class="sm mute">같은 이메일과 같은 가계부 암호로 연 기기끼리 기록이 자동으로 맞춰집니다. 기록은 가계부 암호로 잠근 뒤 저장되어, 서버에는 알아볼 수 없는 글자만 있습니다.</div></span><button class="btn sm gh" data-a="fbout">로그아웃</button></div><div class="rw"><span class="grow">가계부 암호 바꾸기<div class="sm mute">모든 기록을 새 암호로 다시 잠급니다. 다른 기기에서는 새 암호를 한 번 넣어야 합니다.</div></span><button class="btn sm gh" data-a="kchg">바꾸기</button></div></div>` : ''}<div class="c" style="margin-bottom:14px">${CH('Import', '카드 내역 붙여넣기')}<div class="note" style="margin:0 0 8px">채팅에서 Claude가 캡처를 읽어 만들어 준 내용을 그대로 붙여넣으면 기록 화면의 검토함에 들어갑니다.</div><textarea id="ibpaste" class="f" rows="4" style="font:12px monospace" placeholder='{"title":"현대카드 1월","items":[...]}'></textarea><button class="btn sm" data-a="ibpaste" style="margin-top:8px">검토함에 넣기</button></div><div class="c"><div class="note" style="margin:0 0 8px">저장 위치: ${mode === 'local' ? '이 기기 안 (인터넷에 올라가지 않음)' : mode === 'db' ? (window.FBDB ? '동기화 계정 (같은 이메일로 로그인한 기기끼리 같은 기록)' : 'Claude 계정 (폰·아이패드 어디서 열어도 같은 기록)') : '이 기기 브라우저'}${S.lastBackup ? ' · 마지막 백업 ' + esc(S.lastBackup) : ''}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-a="bkjson">백업 파일 저장</button><button class="btn sm gh" data-a="csv">전체 CSV</button><label class="btn sm gh" style="display:inline-grid;place-items:center">백업 불러오기<input type="file" accept=".json,application/json" id="bkfile" style="display:none"></label></div><button class="lnk" data-a="reset" style="margin-top:12px">모든 기록 지우고 처음으로</button></div><div class="sm mute" style="margin-top:10px">앱 버전 ${APPV}</div>`;
 }
 function setPath(o, path, v) { const ks = path.split('.'), last = ks.pop(); ks.reduce((a, k) => a[k], o)[last] = v; }
 function csvOf() {
@@ -1492,6 +1355,9 @@ document.addEventListener('click', async e => {
   if (a === 'bgrid') { const c = catOf(S, 'out', v); c.grid = !c.grid; reM(); return; }
   if (a === 'breset') { if (S.budget.m[selM]) delete S.budget.m[selM][v]; reM(); return; }
   if (a === 'bcopy') { const p = addM(selM, -1), o = {}; for (const c of S.cats.out) o[c.id] = budgetOf(S, c.id, p); S.budget.m[selM] = o; reM(); toast(mShort(p) + ' 예산을 가져왔습니다'); return; }
+  if (a === 'gmode') { setGmode(v === '1'); render(); if (v === '1') { fogOpen(); } else { fogClose(); } toast(v === '1' ? '이 기기에서 게임모드를 켰습니다. 가계부 기록은 그대로입니다' : '이 기기에서 게임모드를 껐습니다'); return; }
+  if (a === 'fog') { fogOpen(); return; }
+  if (a === 'fogclose') { fogClose(); render(); return; }
   if (a === 'role') { setRole(v); render(); toast(v === 'view' ? '보기 전용으로 바꿨습니다' : '기록하는 기기로 바꿨습니다'); return; }
   if (a === 'kchg') { editRec = { kind: 'kchg' }; openSheet(`${CH('Lock', '가계부 암호 바꾸기')}<label class="lbl" for="kc0">지금 가계부 암호</label><input id="kc0" class="f" type="password" autocomplete="current-password"><label class="lbl" for="kc1">새 가계부 암호 (8자 이상)</label><input id="kc1" class="f" type="password" autocomplete="new-password"><label class="lbl" for="kc2">새 암호 한 번 더</label><input id="kc2" class="f" type="password" autocomplete="new-password"><div class="warn" style="margin-top:12px">새 암호를 잊으면 기록을 되살릴 수 없습니다. 바꾸기 전에 백업 파일을 받아 두세요.</div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn gh" data-a="close" style="margin-left:auto">취소</button><button class="btn" data-a="kchg2">바꾸기</button></div>`); return; }
   if (a === 'kchg2') { const o = $('kc0').value, n1 = $('kc1').value, n2 = $('kc2').value; if (n1.length < 8) { toast('새 암호는 8자 이상으로 정해 주세요'); return; } if (n1 !== n2) { toast('새 암호 두 개가 다릅니다'); return; } el.disabled = true; el.textContent = '바꾸는 중…'; try { await flush(); await window.FBDB.changePass(o, n1); closeSheet(); toast('가계부 암호를 바꿨습니다'); } catch (er) { el.disabled = false; el.textContent = '바꾸기'; toast(er && er.msg ? er.msg : '바꾸지 못했습니다. 인터넷 연결을 확인해 주세요'); } return; }
@@ -1514,7 +1380,6 @@ document.addEventListener('click', async e => {
   if (a === 'unclose') { if (S.closed) delete S.closed[selM]; reM(); return; }
   if (a === 'rtog') { const q = S.recur[+v]; q.off = !q.off; if (q.off) clearPlans(q.id); reM(); return; }
   if (a === 'rdel') { const q = S.recur[+v]; clearPlans(q.id); S.recur.splice(+v, 1); reM(); toast('고정비를 지웠습니다. 이미 기록된 달은 그대로입니다'); return; }
-  if (a === 'theme') { S.theme = v; reM(); return; }
   if (a === 'taxy') { taxY = v; render(); return; }
   if (a === 'ssub') { setSub = v; render(); return; }
   if (a === 'ckind') { catKind = v; render(); return; }
