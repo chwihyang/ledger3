@@ -230,6 +230,7 @@ nav.bottom{border-radius:16px}nav.bottom button{border-radius:12px}
 .kpi .l{letter-spacing:.01em}
 .txbig{padding:6px 0 10px}.txbig b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1}.txbig small{font-size:16px;margin-left:2px}.txeq{background:var(--panel);padding:10px 12px;margin-bottom:6px}.txeq>div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:14px}.txeq .eq{border-top:1px solid var(--line);margin-top:4px;padding-top:8px;font-weight:700}.txr{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.txe{font-size:13px;font-weight:700;white-space:nowrap;text-align:right}.txd{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.txd summary{cursor:pointer;font-weight:700;font-size:14px;padding:6px 0;list-style:none}.txd summary::before{content:'▸ ';color:var(--mute)}.txd[open] summary::before{content:'▾ '}
 .txr .grow{flex:1 1 auto}
+.undobar{position:fixed;left:16px;right:88px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:520px;display:flex;align-items:center;gap:8px;background:var(--dk);color:var(--dki);padding:8px 8px 8px 14px;border-radius:6px;font-size:13px;z-index:21;box-shadow:0 8px 22px rgba(0,0,0,.22)}.undobar[hidden]{display:none}.undobar .ul{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.undobar button{border:0;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:6px 8px}.undobar [data-a=undo]{text-decoration:underline}.undobar .ut{opacity:.7;min-width:30px;text-align:right}.undobar .ux{font-size:17px;line-height:1;opacity:.75}body.undoon .toast{bottom:calc(136px + env(safe-area-inset-bottom))}@media(min-width:900px){.undobar{left:50%;right:auto;transform:translateX(-50%);width:440px;bottom:24px}body.undoon .toast{bottom:84px}}
 </style>
 </head>
 <body>
@@ -243,6 +244,7 @@ nav.bottom{border-radius:16px}nav.bottom button{border-radius:12px}
 <div id="sheetbg" data-a="close"></div>
 <div id="sheet" role="dialog" aria-modal="true"><div class="in" id="sheetin"></div></div>
 <div class="toast" id="toast"></div>
+<div class="undobar" id="undobar" hidden role="status"></div>
 <nav class="bottom" id="bnav" aria-label="메뉴"></nav>
 <script src="firebase-app-compat.js"></script>
 <script src="firebase-auth-compat.js"></script>
@@ -666,6 +668,16 @@ const PK = [['credit', '신용카드'], ['check', '체크카드'], ['cash', '현
 function toast(t, act) { const el = $('toast'); el.innerHTML = esc(t) + (act ? ` <button data-a="toastact" style="margin-left:10px;border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer">${esc(act.label)}</button>` : ''); toast.fn = act ? act.fn : null; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { el.style.display = 'none'; toast.fn = null; }, act ? 7000 : 2200); }
 const role = () => { try { return localStorage.getItem('ledger4_role') || 'main'; } catch (e) { return 'main'; } };
 const setRole = v => { try { localStorage.setItem('ledger4_role', v); } catch (e) {} };
+const RO_BLOCK = new Set(['add', 'smsopen', 'smssave', 'ibpaste', 'ibsave', 'ibdrop', 'gsave', 'isave', 'mssave', 'gdel', 'idel', 'rdel', 'adel', 'pdel', 'cdel', 'sdel', 'instdel', 'instadd', 'cadd', 'sadd', 'aadd', 'padd', 'rvall', 'adjsave', 'close1', 'unclose', 'uncarry', 'breset', 'reset', 'reset2', 'kchg', 'kchg2', 'cpsave', 'cpreset', 'ccol', 'offtog', 'nobtog', 'ord', 'rtog', 'carry', 'carryall']);
+/* 계정 동기화 기기의 보기 전용: 가계부는 못 고치고, 꽃돌 광장의 카드 문자 붙여넣기만 저장된다 */
+const ro = () => role() === 'view' && mode === 'db';
+let S0 = null; // 보기 전용 기기에서 마지막으로 받은 가계부 (막힌 변경을 되돌릴 때 씀)
+const snap0 = () => { if (ro() && S) S0 = clone(S); };
+const RO_MSG = '보기 전용 기기라서 고칠 수 없어요 · 꽃돌 광장 카드 문자 붙여넣기만 저장돼요';
+function viewBlocked() {
+  if (viewBlocked.t) return; toast(RO_MSG);
+  viewBlocked.t = setTimeout(() => { viewBlocked.t = null; if (S0) { S = clone(S0); IX = null; } editRec = null; closeSheet(); render(); }, 0);
+}
 /* 게임모드(꽃돌 광장): 이 기기에서만 켜고 끈다. 게임에는 요약 숫자만 보낸다. 게임이 보낼 수 있는 말: '준비됨', '장부 열기', '문자 붙여넣기', '새 기록 추가'.
    기존 기록을 고치거나 지우는 말은 없다. 저장은 늘 가계부가 직접 검사하고 한다 */
 const gmode = () => { try { return localStorage.getItem('ledger4_mode') === 'game'; } catch (e) { return false; } };
@@ -685,7 +697,7 @@ function fogClose() { if ($('fog')) $('fog').hidden = true; document.body.classL
 const fogOn = () => !!(fogF && !$('fog').hidden);
 function fogSend() {
   if (!fogF || !fogReady || !S) return; clearTimeout(fogT);
-  fogT = setTimeout(() => { try { fogF.contentWindow.postMessage({ type: 'fog:sum', sum: gameSummary(S, todayStr) }, /^https?:/.test(location.origin) ? location.origin : '*'); } catch (e) {} }, 60);
+  fogT = setTimeout(() => { try { fogF.contentWindow.postMessage({ type: 'fog:sum', sum: Object.assign(gameSummary(S, todayStr), { view: role() === 'view', smsOnly: ro() }) }, /^https?:/.test(location.origin) ? location.origin : '*'); } catch (e) {} }, 60);
 }
 addEventListener('message', e => {
   if (!fogF || e.source !== fogF.contentWindow || !e.data || typeof e.data.type !== 'string') return;
@@ -695,11 +707,14 @@ addEventListener('message', e => {
   const reply = (ok, msg) => { try { fogF.contentWindow.postMessage({ type: 'fog:res', ok, msg }, /^https?:/.test(location.origin) ? location.origin : '*'); } catch (er) {} };
   if (e.data.type === 'fog:sms' || e.data.type === 'fog:add') {
     if (!S || !loadOK) { reply(false, '가계부를 아직 불러오는 중이에요'); return; }
-    if (role() === 'view') { reply(false, '이 기기는 보기 전용이에요. 설정에서 바꿀 수 있어요'); return; }
+    if (role() === 'view' && !(ro() && e.data.type === 'fog:sms')) { reply(false, ro() ? '보기 전용 기기라서 카드 승인 문자 붙여넣기만 저장돼요' : '이 기기는 보기 전용이에요. 설정에서 바꿀 수 있어요'); return; }
     whoNow = e.data.who === 'h' || e.data.who === 'w' ? e.data.who : '';
-    if (e.data.type === 'fog:sms') { const r = smsAdd(String(e.data.text || '')); reply(r.n > 0, r.msg); }
-    else { const r = gameAdd(e.data.rec || {}); reply(r.ok, r.msg); }
-    whoNow = '';
+    touch.ok = ro(); // 보기 전용 기기의 문자 붙여넣기는 저장을 허락
+    try {
+      if (e.data.type === 'fog:sms') { const r = smsAdd(String(e.data.text || '')); reply(r.n > 0, r.msg); }
+      else { const r = gameAdd(e.data.rec || {}); reply(r.ok, r.msg); }
+    } finally { touch.ok = false; whoNow = ''; }
+    snap0();
     render(); fogSend();
   }
 });
@@ -761,7 +776,7 @@ function gameAdd(x) {
 const IBK = 'ledger4_inbox';
 function loadInboxLocal() { try { inbox = JSON.parse(localStorage.getItem(IBK) || '[]'); } catch (e) { inbox = []; } }
 function saveInboxLocal() { try { localStorage.setItem(IBK, JSON.stringify(inbox)); } catch (e) {} }
-function viewGuard(retry) { if (role() !== 'view' || (editRec && editRec.force)) return false; toast(mode === 'local' ? '보기 전용 기기입니다. 여기서 적으면 다음 백업 불러오기 때 사라집니다' : '보기 전용 기기입니다. 설정 › 백업 · 디자인에서 바꿀 수 있습니다', { label: '그래도 저장', fn: () => { if (editRec) { editRec.force = true; retry(); } } }); return true; }
+function viewGuard(retry) { if (ro()) { toast(RO_MSG); return true; } if (role() !== 'view' || (editRec && editRec.force)) return false; toast(mode === 'local' ? '보기 전용 기기입니다. 여기서 적으면 다음 백업 불러오기 때 사라집니다' : '보기 전용 기기입니다. 설정 › 백업 · 디자인에서 바꿀 수 있습니다', { label: '그래도 저장', fn: () => { if (editRec) { editRec.force = true; retry(); } } }); return true; }
 const backupDays = () => S.lastBackup ? Math.floor((new Date(todayStr) - new Date(S.lastBackup)) / 864e5) : null;
 const isClosed = m => !!(S.closed && S.closed[m]);
 const closedMsg = () => toast('마감된 달입니다. 기록 › 월말 점검에서 마감을 풀어 주세요');
@@ -809,16 +824,16 @@ async function boot() {
   } else { S = readLocal() || defaultState(); mode = 'local'; loadOK = true; loadInboxLocal(); try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {} }
   migrate(S); if (!S.created) S.created = todayStr;
   selM = clampM(bookM); taxY = String(Math.max(2027, Math.min(2029, +selM.slice(0, 4))));
-  setStatus(mode === 'db' ? (window.FBDB ? '암호화 동기화됨' : '계정에 저장됨') : '이 기기에만 저장'); render(); if (gmode()) fogOpen();
+  setStatus(mode === 'db' ? (window.FBDB ? '암호화 동기화됨' : '계정에 저장됨') : '이 기기에만 저장'); snap0(); render(); if (gmode()) fogOpen();
 }
 function liveSync() {
   const quiet = () => dirty.size || editRec || saveT && Date.now() - (touch.at || 0) < 1500;
-  DB.doc(MAIN).onSnapshot(sn => { if (!sn || !sn.exists || (sn.metadata && sn.metadata.hasPendingWrites) || quiet()) return; const months = S.months; S = migrate(merge(defaultState(), clone(sn.data()))); S.months = months; IX = null; render(); }, () => {});
-  DB.collection('mon').onSnapshot(q => { if ((q.metadata && q.metadata.hasPendingWrites) || quiet()) return; let ch = false; for (const c of q.docChanges()) { if (!c.doc.id.startsWith(MP)) continue; const k = c.doc.id.slice(MP.length); if (c.type === 'removed') delete S.months[k]; else S.months[k] = clone(c.doc.data()); ch = true; } if (ch) { IX = null; render(); } }, () => {});
+  DB.doc(MAIN).onSnapshot(sn => { if (!sn || !sn.exists || (sn.metadata && sn.metadata.hasPendingWrites) || quiet()) return; const months = S.months; S = migrate(merge(defaultState(), clone(sn.data()))); S.months = months; IX = null; snap0(); render(); }, () => {});
+  DB.collection('mon').onSnapshot(q => { if ((q.metadata && q.metadata.hasPendingWrites) || quiet()) return; let ch = false; for (const c of q.docChanges()) { if (!c.doc.id.startsWith(MP)) continue; const k = c.doc.id.slice(MP.length); if (c.type === 'removed') delete S.months[k]; else S.months[k] = clone(c.doc.data()); ch = true; } if (ch) { IX = null; snap0(); render(); } }, () => {});
 }
 function readLocal() { try { const t = localStorage.getItem(LS); if (!t) return null; const d = JSON.parse(t); if (d.v !== 4) return null; return merge(defaultState(), d); } catch (e) { return null; } }
 function dirtyAll() { dirty.add('main'); for (const m in S.months) dirty.add(m); }
-function touch(key) { if (!loadOK) return; touch.at = Date.now(); IX = null; dirty.add(key); clearTimeout(saveT); setStatus('저장 중…'); saveT = setTimeout(flush, 500); }
+function touch(key) { if (!loadOK) return; if (ro() && !touch.ok) { if (!touch.auto) viewBlocked(); return; } touch.at = Date.now(); IX = null; dirty.add(key); clearTimeout(saveT); setStatus('저장 중…'); saveT = setTimeout(flush, 500); }
 function flushNow() { if (!dirty.size) return; clearTimeout(saveT); if (mode !== 'db') { try { localStorage.setItem(LS, JSON.stringify(S)); dirty.clear(); } catch (e) {} return; } flush(); }
 addEventListener('pagehide', flushNow); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushNow(); else { const d = new Date(), t = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); if (t !== todayStr) { flushNow(); setTimeout(() => location.reload(), 300); } } });
 function flush() {
@@ -885,7 +900,7 @@ function navHTML() {
 }
 function topHTML() {
   applyTheme();
-  if (!isRetro()) { const showM = ['home', 'rec', 'bud'].includes(tab); $('mast').innerHTML = `<div class="ti"><div class="eb">${tab === 'home' ? '안녕하세요, 혜린 님 · ' + dLong(todayStr) : EN[tab]}</div><h1>${tab === 'home' ? mLong(selM) + ' 가계 흐름' : tab === 'rec' ? mShort(selM) + ' 장부 기록' : tab === 'bud' ? mShort(selM) + ' 예산' : TABS.find(t => t[0] === tab)[1]}</h1></div>${showM ? `<div class="arr"><button data-a="mprev" aria-label="이전 달">‹</button><label>${mLong(selM)}<input type="month" id="mpick" value="${selM}" min="${S.start}" max="${S.end}" aria-label="달 고르기"></label><button data-a="mnext" aria-label="다음 달">›</button></div>` : ''}`; return; }
+  if (!isRetro()) { const showM = ['home', 'rec', 'bud'].includes(tab); $('mast').innerHTML = `<div class="ti"><div class="eb">${tab === 'home' ? '안녕하세요, ' + (devWho() === 'h' ? '혀누' : '혜린') + ' 님 · ' + dLong(todayStr) : EN[tab]}</div><h1>${tab === 'home' ? mLong(selM) + ' 가계 흐름' : tab === 'rec' ? mShort(selM) + ' 장부 기록' : tab === 'bud' ? mShort(selM) + ' 예산' : TABS.find(t => t[0] === tab)[1]}</h1></div>${showM ? `<div class="arr"><button data-a="mprev" aria-label="이전 달">‹</button><label>${mLong(selM)}<input type="month" id="mpick" value="${selM}" min="${S.start}" max="${S.end}" aria-label="달 고르기"></label><button data-a="mnext" aria-label="다음 달">›</button></div>` : ''}`; return; }
   const showM = ['home', 'rec', 'bud'].includes(tab), mo = +selM.slice(5);
   const nav = `<div class="arr"><button data-a="mprev" aria-label="이전 달">←</button><label>${selM.slice(2, 4)}.${selM.slice(5)}<input type="month" id="mpick" value="${selM}" min="${S.start}" max="${S.end}" aria-label="달 고르기"></label><button data-a="mnext" aria-label="다음 달">→</button></div>`;
   if (showM) $('mast').innerHTML = `<div class="big num">${mo}</div><div class="mid"><div><div class="eb">${EN[tab]} · ${TABS.find(t => t[0] === tab)[1]}</div><div class="t">${tab === 'rec' ? mShort(selM) + ' 장부' : dLong(todayStr)}</div></div>${nav}</div><div><div class="mon">${MON[mo - 1]}</div><div class="yr num">${selM.slice(0, 4)}</div></div>`;
@@ -893,12 +908,13 @@ function topHTML() {
 }
 function render() {
   if (!S) return;
-  const ch = ensureAuto(S, todayStr); IX = null; ch.forEach(m => touch(m));
+  const ch = ensureAuto(S, todayStr); IX = null; touch.auto = true; ch.forEach(m => touch(m)); touch.auto = false;
   navHTML(); topHTML();
   const vb = mode === 'local' && role() === 'view' ? `<div class="warn" style="margin-bottom:14px;display:flex;gap:10px;align-items:center"><span class="grow"><b>보기 전용</b> · ${S.importedAt ? esc(S.importedAt) + ' 백업 기준' : '백업을 불러와서 보는 기기'}입니다. 기록은 아이패드에서 하세요.</span><button class="btn sm gh" data-a="tab" data-v="set">백업 불러오기</button></div>` : '';
-  $('app').innerHTML = vb + ({ home: vHome, rec: vRec, bud: vBud, tax: vTax, set: vSet }[tab] || vHome)();
+  const vb2 = ro() ? `<div class="warn" style="margin-bottom:14px"><b>보기 전용 기기</b> · 가계부를 고칠 수 없어요. 꽃돌 광장 장부 서기의 <b>카드 문자 붙여넣기</b>만 저장돼요. 바꾸려면 설정 › 백업 · 화면 › 이 기기</div>` : '';
+  $('app').innerHTML = vb + vb2 + ({ home: vHome, rec: vRec, bud: vBud, tax: vTax, set: vSet }[tab] || vHome)();
   const fab = document.querySelector('.fab'); if (fab) fab.remove();
-  if (['home', 'rec'].includes(tab)) document.body.insertAdjacentHTML('beforeend', `<button class="fab" data-a="add" aria-label="기록 추가">+</button>`);
+  if (['home', 'rec'].includes(tab) && !ro()) document.body.insertAdjacentHTML('beforeend', `<button class="fab" data-a="add" aria-label="기록 추가">+</button>`);
   if (tab === 'home') drawYear();
   if (fogOn()) fogSend();
 }
@@ -1088,7 +1104,17 @@ const ibOn = x => x.ok !== false && !(x.ok == null && isDup(x));
 const ibItem = (id, i) => { const b = inbox.find(x => x._id === id); return b && b.items && b.items[i]; };
 async function ibPersist(b) { if (!DB) { saveInboxLocal(); return; } try { const dd = clone(b); delete dd._id; await DB.doc('inbox/' + b._id).set(dd); } catch (e) { toast('검토함 저장 실패'); } }
 function snapGroup(g) { return { m: g.m, out: g.out.slice(), mv: g.mv.slice(), inc: (g.inc || []).slice() }; }
+/* 지운 것 되돌리기: 지운 뒤 1분 동안 화면 아래에 떠 있다 (직전에 지운 것 하나만) */
+let undoT = null;
+function armUndo(label, fn) {
+  const el = $('undobar'); if (!el) return; clearInterval(undoT); const end = Date.now() + 60000; armUndo.fn = fn;
+  el.innerHTML = `<span class="ul">${esc(label)}</span><button data-a="undo">되돌리기</button><span class="ut num"></span><button data-a="undox" class="ux" aria-label="되돌리기 닫기">×</button>`;
+  const tick = () => { const left = Math.ceil((end - Date.now()) / 1000); if (left <= 0) { dropUndo(); return; } el.querySelector('.ut').textContent = left + '초'; };
+  el.hidden = false; document.body.classList.add('undoon'); tick(); undoT = setInterval(tick, 1000);
+}
+function dropUndo() { clearInterval(undoT); undoT = null; armUndo.fn = null; const el = $('undobar'); if (el) { el.hidden = true; el.innerHTML = ''; } document.body.classList.remove('undoon'); }
 function undoDel() { const u = undoBuf; if (!u) return; const o = M(S, u.m); o.out.push(...u.out); o.mv.push(...u.mv); o.inc.push(...u.inc); if (u.skip) for (const k of u.skip) delete o.skip[k]; touch(u.m); undoBuf = null; render(); toast('되돌렸습니다'); }
+const delDone = (t = '삭제했습니다') => armUndo(t, undoDel);
 function openSheet(html) { $('sheetin').innerHTML = html; $('sheet').style.display = 'block'; $('sheetbg').style.display = 'block'; }
 function closeSheet() { $('sheet').style.display = 'none'; $('sheetbg').style.display = 'none'; editRec = null; }
 const bookOfInc = (d, cat) => (['sal', 'bonus'].includes(cat) && +d.slice(8) >= 20) ? addM(d.slice(0, 7), 1) : d.slice(0, 7);
@@ -1190,7 +1216,7 @@ function saveOut() {
   if (x.title && ls.length === 1 && ls[0].type === 'out' && !x.refund) { (S.memo = S.memo || {})[x.title] = { cat: ls[0].cat, sub: ls[0].sub || '', src: x.src, amt: x.total, t: Date.now() }; const ks = Object.keys(S.memo); if (ks.length > 300) delete S.memo[ks.sort((a, b) => S.memo[a].t - S.memo[b].t)[0]]; touch('main'); }
   touch(x.book); selM = x.book; closeSheet(); render(); toast('저장했습니다');
 }
-function deleteGroup() { const x = editRec; if (!x || !x.g) return; if (isClosed(x.g.m)) { closedMsg(); return; } const f = x.g.out[0] || x.g.mv[0], sk = []; if (f.ref) { M(S, x.g.m).skip[f.ref] = true; sk.push(f.ref); } if (f.rid) { M(S, x.g.m).skip['r:' + f.rid] = true; sk.push('r:' + f.rid); } undoBuf = Object.assign(snapGroup(x.g), { skip: sk }); removeGroup(x.g); closeSheet(); render(); toast('삭제했습니다', { label: '되돌리기', fn: undoDel }); }
+function deleteGroup() { const x = editRec; if (!x || !x.g) return; if (isClosed(x.g.m)) { closedMsg(); return; } const f = x.g.out[0] || x.g.mv[0], sk = []; if (f.ref) { M(S, x.g.m).skip[f.ref] = true; sk.push(f.ref); } if (f.rid) { M(S, x.g.m).skip['r:' + f.rid] = true; sk.push('r:' + f.rid); } undoBuf = Object.assign(snapGroup(x.g), { skip: sk }); removeGroup(x.g); closeSheet(); render(); delDone(); }
 function incForm() {
   const x = editRec, c = catOf(S, 'in', x.cat);
   const toO = S.accts.filter(a => a.type !== 'card' && a.id !== x.acct && (!a.off || (x.lines || []).some(l => l.to === a.id))).map(a => [a.id, a.name + (LOANT.includes(a.type) ? ' (원금 상환)' : '')]);
@@ -1336,7 +1362,7 @@ function vTax() {
 }
 
 /* ---------- SETTINGS ---------- */
-const APPV = 'v20 · 2027-01-01';
+const APPV = 'v21 · 2027-01-01';
 const WHO = [['h', '혀누'], ['w', '혜린']], WHOJ = [...WHO, ['j', '공용']];
 const ordB = (list, i) => `<span class="ord"><button class="x" data-a="ord" data-v="${list}|${i}|-1" aria-label="위로">↑</button><button class="x" data-a="ord" data-v="${list}|${i}|1" aria-label="아래로">↓</button></span>`;
 const offB = (path, on) => `<button class="btn sm gh" data-a="offtog" data-v="${path}" aria-pressed="${!!on}">${on ? '사용 안 함 · 켜기' : '사용 안 함'}</button>`;
@@ -1362,7 +1388,7 @@ function setRecur() {
     <div class="l3"><label class="sm mute">시작 월<input class="f" type="month" data-rset="${i}|from" value="${esc(q.from || '')}"></label><label class="sm mute">마지막 월<input class="f" type="month" data-rset="${i}|to" value="${esc(q.to || '')}"></label><div style="display:flex;gap:4px;align-items:flex-end;justify-content:flex-end"><button class="btn sm gh" data-a="rtog" data-v="${i}">${q.off ? '다시 켜기' : '멈추기'}</button><button class="x" data-a="rdel" data-v="${i}">삭제</button></div></div>${q.off ? '<div class="sm red">멈춤 · 새로 기록되지 않습니다</div>' : ''}</div>`; });
   return h + '</div>';
 }
-function clearPlans(rid) { for (const m in S.months) { const o = M(S, m); const n0 = o.out.length + o.mv.length + o.inc.length; for (const k of ['out', 'mv', 'inc']) o[k] = o[k].filter(x => !(x.rid === rid && x.plan)); if (o.out.length + o.mv.length + o.inc.length !== n0) touch(m); } }
+function clearPlans(rid) { const gone = []; for (const m in S.months) { const o = M(S, m); const n0 = o.out.length + o.mv.length + o.inc.length; for (const k of ['out', 'mv', 'inc']) o[k] = o[k].filter(x => { const hit = x.rid === rid && x.plan; if (hit) gone.push([m, k, x]); return !hit; }); if (o.out.length + o.mv.length + o.inc.length !== n0) touch(m); } return gone; }
 function setAccts() {
   let h = `<div class="note" style="margin:0 0 10px">시작 잔액은 2027년 1월 1일 기준입니다. 그 뒤로는 기록에 따라 자동으로 바뀝니다. 신용카드 시작 잔액 = 1월 결제일에 빠질 카드값 (진행 중인 할부는 빼고, 아래 할부 칸에 따로), 대출·빌린 돈 시작 잔액 = 남은 원금.</div><div class="g">`;
   for (const [t, tn] of TYPES) {
@@ -1453,7 +1479,11 @@ function cpMove(e) {
 document.addEventListener('click', async e => {
   const el = e.target.closest('[data-a]'); if (!el || !S) return;
   const a = el.dataset.a, v = el.dataset.v, x = editRec;
+  if (a === 'undo') { const fn = armUndo.fn; dropUndo(); if (fn) fn(); return; }
+  if (a === 'undox') { dropUndo(); return; }
+  if (ro() && RO_BLOCK.has(a)) { toast(RO_MSG); return; }
   const reM = () => { touch('main'); render(); };
+  const reins = (arr, i, it, after) => armUndo('지웠습니다 · ' + (it && it.name ? it.name : ''), () => { arr.splice(Math.min(i, arr.length), 0, it); if (after) after(); touch('main'); render(); toast('되돌렸습니다'); });
   if (a === 'reload') { location.reload(); return; }
   if (a === 'tab') { tab = v; closeSheet(); render(); try { scrollTo(0, 0); } catch (er) {} return; }
   if (a === 'mprev' || a === 'mnext') { selM = clampM(addM(selM, a === 'mprev' ? -1 : 1)); render(); return; }
@@ -1489,14 +1519,14 @@ document.addEventListener('click', async e => {
   if (a === 'slpick') { const [mm, id] = v.split('|'), r = peekM(S, mm).inc.find(i => i.id === id); if (!r) return; editRec = Object.assign({ kind: 'inc', _new: false, _m: mm, book: mm, split: true }, clone(r), { lines: [{ kind: 'mv', to: '', amt: null, memo: '' }] }); openSheet(incForm()); return; }
   if (a === 'slon') { readInc(); x.split = true; x.lines = [{ kind: 'mv', to: '', amt: null, memo: '' }]; openSheet(incForm()); return; }
   if (a === 'sedit') { openSplit(el.dataset.m, v); return; }
-  if (a === 'idel') { if (x && x._m) { if (isClosed(x._m)) { closedMsg(); return; } const o = M(S, x._m), it = o.inc.find(i => i.id === x.id), gm = x.split && x.grp ? o.mv.filter(t => t.grp === x.grp) : [], go = x.split && x.grp ? o.out.filter(t => t.grp === x.grp) : []; o.inc = o.inc.filter(i => i.id !== x.id); o.mv = o.mv.filter(t => !gm.includes(t)); o.out = o.out.filter(t => !go.includes(t)); const sk = []; if (it && it.rid) { o.skip['r:' + it.rid] = true; sk.push('r:' + it.rid); } undoBuf = { m: x._m, out: go, mv: gm, inc: it ? [it] : [], skip: sk }; touch(x._m); closeSheet(); render(); toast('삭제했습니다', { label: '되돌리기', fn: undoDel }); return; } closeSheet(); render(); return; }
+  if (a === 'idel') { if (x && x._m) { if (isClosed(x._m)) { closedMsg(); return; } const o = M(S, x._m), it = o.inc.find(i => i.id === x.id), gm = x.split && x.grp ? o.mv.filter(t => t.grp === x.grp) : [], go = x.split && x.grp ? o.out.filter(t => t.grp === x.grp) : []; o.inc = o.inc.filter(i => i.id !== x.id); o.mv = o.mv.filter(t => !gm.includes(t)); o.out = o.out.filter(t => !go.includes(t)); const sk = []; if (it && it.rid) { o.skip['r:' + it.rid] = true; sk.push('r:' + it.rid); } undoBuf = { m: x._m, out: go, mv: gm, inc: it ? [it] : [], skip: sk }; touch(x._m); closeSheet(); render(); delDone(); return; } closeSheet(); render(); return; }
   if (a === 'bgrid') { const c = catOf(S, 'out', v); c.grid = !c.grid; reM(); return; }
   if (a === 'breset') { if (S.budget.m[selM]) delete S.budget.m[selM][v]; reM(); return; }
   if (a === 'bcopy') { const p = addM(selM, -1), o = {}; for (const c of S.cats.out) o[c.id] = budgetOf(S, c.id, p); S.budget.m[selM] = o; reM(); toast(mShort(p) + ' 예산을 가져왔습니다'); return; }
   if (a === 'gmode') { setGmode(v === '1'); render(); if (v === '1') { fogOpen(); } else { fogClose(); } toast(v === '1' ? '이 기기는 꽃돌 광장으로 열립니다. 가계부 기록은 그대로입니다' : '이 기기는 모노톤 가계부로 열립니다'); return; }
   if (a === 'fog') { fogOpen(); return; }
   if (a === 'fogclose') { fogClose(); render(); return; }
-  if (a === 'role') { setRole(v); render(); toast(v === 'view' ? '보기 전용으로 바꿨습니다' : '기록하는 기기로 바꿨습니다'); return; }
+  if (a === 'role') { setRole(v); snap0(); render(); fogSend(); toast(v === 'view' ? '보기 전용으로 바꿨습니다' : '기록하는 기기로 바꿨습니다'); return; }
   if (a === 'kchg') { editRec = { kind: 'kchg' }; openSheet(`${CH('Lock', '가계부 암호 바꾸기')}<label class="lbl" for="kc0">지금 가계부 암호</label><input id="kc0" class="f" type="password" autocomplete="current-password"><label class="lbl" for="kc1">새 가계부 암호 (8자 이상)</label><input id="kc1" class="f" type="password" autocomplete="new-password"><label class="lbl" for="kc2">새 암호 한 번 더</label><input id="kc2" class="f" type="password" autocomplete="new-password"><div class="warn" style="margin-top:12px">새 암호를 잊으면 기록을 되살릴 수 없습니다. 바꾸기 전에 백업 파일을 받아 두세요.</div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn gh" data-a="close" style="margin-left:auto">취소</button><button class="btn" data-a="kchg2">바꾸기</button></div>`); return; }
   if (a === 'kchg2') { const o = $('kc0').value, n1 = $('kc1').value, n2 = $('kc2').value; if (n1.length < 8) { toast('새 암호는 8자 이상으로 정해 주세요'); return; } if (n1 !== n2) { toast('새 암호 두 개가 다릅니다'); return; } el.disabled = true; el.textContent = '바꾸는 중…'; try { await flush(); await window.FBDB.changePass(o, n1); closeSheet(); toast('가계부 암호를 바꿨습니다'); } catch (er) { el.disabled = false; el.textContent = '바꾸기'; toast(er && er.msg ? er.msg : '바꾸지 못했습니다. 인터넷 연결을 확인해 주세요'); } return; }
   if (a === 'fbout') { if (window.FBDB) window.FBDB.signOut(); return; }
@@ -1512,7 +1542,7 @@ document.addEventListener('click', async e => {
   if (a === 'rcat') { recCat = v; render(); return; }
   if (a === 'ibopen') { openSheet(ibSheet()); return; }
   if (a === 'ibck') { const [id, i] = v.split('|'), it = ibItem(id, +i); if (!it) return; it.ok = el.getAttribute('aria-checked') !== 'true'; openSheet(ibSheet()); ibPersist(inbox.find(b => b._id === id)); return; }
-  if (a === 'ibdrop') { if (DB) { try { await DB.doc('inbox/' + v).delete(); } catch (er) { toast('지우지 못했습니다'); } } inbox = inbox.filter(b => b._id !== v); if (!DB) saveInboxLocal(); if (inbox.length) openSheet(ibSheet()); else closeSheet(); render(); return; }
+  if (a === 'ibdrop') { const ib = inbox.find(b => b._id === v); if (DB) { try { await DB.doc('inbox/' + v).delete(); } catch (er) { toast('지우지 못했습니다'); return; } } inbox = inbox.filter(b => b._id !== v); if (!DB) saveInboxLocal(); if (ib) armUndo('검토함 묶음을 지웠습니다', async () => { const d = clone(ib); delete d._id; if (DB) { try { await DB.doc('inbox/' + v).set(d); } catch (er) { toast('되돌리지 못했습니다'); return; } } if (!inbox.some(b => b._id === v)) inbox.push(ib); if (!DB) saveInboxLocal(); render(); toast('되돌렸습니다'); }); if (inbox.length) openSheet(ibSheet()); else closeSheet(); render(); return; }
   if (a === 'ibsave') { const b = inbox.find(q => q._id === v); if (!b) return; let n = 0, skipped = 0; for (const it of b.items || []) { const m = (it.d || '').slice(0, 7); if (!ibOn(it) || !N(it.amt)) continue; if (m < S.start || m > S.end || isClosed(m)) { skipped++; continue; } const rr = { id: uid(), d: it.d, amt: N(it.amt), cat: it.cat || S.cats.out[0].id, sub: it.sub || '', pay: it.pay || S.pays[0].id, memo: it.memo || '', title: it.memo || '', src: 'import' }; if (N(it.inst) > 1 && N(it.amt) > 0) rr.inst = N(it.inst); if (it.med) rr.med = true; if (rr.d > todayStr) rr.plan = true; M(S, m).out.push(rr); touch(m); n++; if (it.memo) { (S.memo = S.memo || {})[it.memo.trim()] = { cat: rr.cat, sub: rr.sub, src: 'p:' + rr.pay, amt: Math.abs(rr.amt), t: Date.now() }; } } touch('main'); if (DB) { try { await DB.doc('inbox/' + v).delete(); } catch (er) {} } inbox = inbox.filter(q => q._id !== v); if (!DB) saveInboxLocal(); if (inbox.length) openSheet(ibSheet()); else closeSheet(); render(); toast(n + '건을 기록했습니다' + (skipped ? ' · 기간 밖·마감된 달 ' + skipped + '건 제외' : '')); return; }
   if (a === 'adj') { openSheet(adjSheet(v)); return; }
   if (a === 'adjlist') { openSheet(adjList()); return; }
@@ -1522,7 +1552,7 @@ document.addEventListener('click', async e => {
   if (a === 'close1') { (S.closed = S.closed || {})[selM] = true; reM(); toast(mShort(selM) + ' 장부를 마감했습니다'); return; }
   if (a === 'unclose') { if (S.closed) delete S.closed[selM]; reM(); return; }
   if (a === 'rtog') { const q = S.recur[+v]; q.off = !q.off; if (q.off) clearPlans(q.id); reM(); return; }
-  if (a === 'rdel') { const q = S.recur[+v]; clearPlans(q.id); S.recur.splice(+v, 1); reM(); toast('고정비를 지웠습니다. 이미 기록된 달은 그대로입니다'); return; }
+  if (a === 'rdel') { const i = +v, q = S.recur[i], gone = clearPlans(q.id); S.recur.splice(i, 1); reM(); armUndo('고정비를 지웠습니다 · ' + (q.name || q.title || q.memo || ''), () => { S.recur.splice(Math.min(i, S.recur.length), 0, q); for (const [m, k, r] of gone) { M(S, m)[k].push(r); touch(m); } touch('main'); render(); toast('되돌렸습니다'); }); toast('이미 기록된 달은 그대로입니다'); return; }
   if (a === 'taxy') { taxY = v; render(); return; }
   if (a === 'ssub') { setSub = v; render(); return; }
   if (a === 'ckind') { catKind = v; render(); return; }
@@ -1532,19 +1562,19 @@ document.addEventListener('click', async e => {
   if (a === 'cpsave') { S.cats.out[editRec.i].hex = toHex(editRec); closeSheet(); reM(); toast('색을 바꿨습니다'); return; }
   if (a === 'cpreset') { delete S.cats.out[editRec.i].hex; closeSheet(); reM(); toast('기본 색으로 돌렸습니다'); return; }
   if (a === 'ccol') { const [i, pi] = v.split('|'); S.cats.out[+i].ci = +pi; delete S.cats.out[+i].hex; reM(); return; }
-  if (a === 'cdel') { const [k, i] = v.split('|'); S.cats[k].splice(+i, 1); reM(); return; }
+  if (a === 'cdel') { const [k, i] = v.split('|'), arr = S.cats[k], [it] = arr.splice(+i, 1); reM(); reins(arr, +i, it); return; }
   if (a === 'sadd') { const [k, i] = v.split('|'); S.cats[k][+i].subs.push({ id: uid(), name: '새 소분류' }); reM(); return; }
-  if (a === 'sdel') { const [k, i, j] = v.split('|'); S.cats[k][+i].subs.splice(+j, 1); reM(); return; }
+  if (a === 'sdel') { const [k, i, j] = v.split('|'), arr = S.cats[k][+i].subs, [it] = arr.splice(+j, 1); reM(); reins(arr, +j, it); return; }
   if (a === 'aadd') { S.accts.push(Object.assign({ id: uid(), name: '새 ' + TYPES.find(t => t[0] === v)[1], owner: 'w', type: v, start: 0 }, v === 'card' ? { payDay: 15, payFrom: '' } : v === 'loan' ? { rate: 0, monthly: 0 } : {}, v === 'card' ? { insts: [] } : {})); reM(); return; }
-  if (a === 'adel') { S.accts.splice(+v, 1); reM(); return; }
+  if (a === 'adel') { const [it] = S.accts.splice(+v, 1); reM(); reins(S.accts, +v, it); return; }
   if (a === 'ord') { const [path, i, d] = v.split('|'), arr = path.split('.').reduce((o, k) => o[k], S), j = +i + +d; if (j < 0 || j >= arr.length) return; const [it] = arr.splice(+i, 1); arr.splice(j, 0, it); IX = null; reM(); return; }
   if (a === 'offtog') { const o = v.split('.').reduce((q, k) => q[k], S); o.off = !o.off; reM(); toast(o.off ? '사용 안 함으로 바꿨습니다. 지난 기록은 그대로입니다' : '다시 사용합니다'); return; }
   if (a === 'instadd') { const q = S.accts[+v]; (q.insts = q.insts || []).push({ id: uid(), name: '', rest: 0, left: 0, cat: '' }); reM(); return; }
-  if (a === 'instdel') { const [i, j] = v.split('|'); S.accts[+i].insts.splice(+j, 1); IX = null; reM(); return; }
+  if (a === 'instdel') { const [i, j] = v.split('|'), arr = S.accts[+i].insts, [it] = arr.splice(+j, 1); IX = null; reM(); reins(arr, +j, it, () => { IX = null; }); return; }
   if (a === 'instsp') { const [i, j] = v.split('|'), q = S.accts[+i].insts[+j]; q.noSpend = !q.noSpend; IX = null; reM(); return; }
   if (a === 'asub') { const q = S.accts[+v]; q.sub = !q.sub; reM(); return; }
   if (a === 'padd') { S.pays.push({ id: uid(), name: '새 결제수단', owner: 'w', kind: 'check', acct: '' }); reM(); return; }
-  if (a === 'pdel') { S.pays.splice(+v, 1); reM(); return; }
+  if (a === 'pdel') { const [it] = S.pays.splice(+v, 1); reM(); reins(S.pays, +v, it); return; }
   if (a === 'csv') { saveFile('가계부_전체.csv', csvOf()); return; }
   if (a === 'bkjson') { if (await saveFile('가계부백업_' + todayStr + '.json', JSON.stringify({ app: 'ledger4', v: 4, at: todayStr + ' ' + pad(new Date().getHours()) + ':' + pad(new Date().getMinutes()), data: S }))) { S.lastBackup = todayStr; reM(); } return; }
   if (a === 'reset') { openSheet(`${CH('Reset', '처음으로')}<p>모든 기록과 설정을 지우고 처음 상태로 돌립니다. 되돌릴 수 없으니 먼저 백업해 주세요.</p><div style="display:flex;gap:8px"><button class="btn gh" data-a="close">취소</button><button class="btn" data-a="reset2" style="margin-left:auto">지우기</button></div>`); return; }
