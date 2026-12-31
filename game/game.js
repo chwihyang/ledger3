@@ -91,7 +91,7 @@ function ledgerView(){const L=SUM.live||{},A=SUM.assets||{},pays=SUM.pays||[],ca
   ${pays.length?'<div class="lvcap">결제계좌별 남은 돈</div>'+pays.map(pr).join(''):''}
   <div class="lvcap">이번 달 쓴 곳</div>${cats.length?`<div class="lvcat">${cats.map(c=>`<div><span class="lvfs">${PG.icon(catIcon(c.name),2)}</span><span>${esc(c.name)}</span><b>${won(c.amt)}</b></div>`).join('')}</div>`:'<p class="lvmute">아직 쓴 기록이 없어요.</p>'}
   <p class="lvnote">게이지 한 칸 = 예산의 5% · 울타리 최대 ${Math.round((SUM.fence??1)*100)}%</p></div></section>
- <section class="lvpaper"><div class="lvph"><span>■ 가계 자산</span><b>${m}월 ${day}일 기준</b></div>
+ <section class="lvpaper"><div class="lvph"><span>■ 가계 자산</span><b>${SUM.at?(+SUM.at.slice(5,7))+'월 '+day+'일 기준':m+'월 기준'}</b></div>
   <div><small>순자산</small><b class="lvnet${(A.net||0)<0?' neg':''}">${won(A.net||0)}원</b><small>자산 ${man(at)} − 빚 ${man(dt)}</small></div>
   <div class="lvab"><i class="a" style="flex:${Math.max(at,0)}"></i><i class="d" style="flex:${Math.max(dt,0)}"></i></div>
   <div class="lvtwo">${two}</div>
